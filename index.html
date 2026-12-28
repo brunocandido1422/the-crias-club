@@ -18,6 +18,7 @@ article{padding:30px;background:linear-gradient(112deg,#231f17,#141311 85%);bord
 .status{display:inline-block;font:800 13px system-ui;padding:6px 13px;border-radius:8px;letter-spacing:.2px}.opened{background:#104c34;color:#acffd0;border:1px solid #277752}.closed{background:#63242b;color:#ffd4d3;border:1px solid #a4414a}.poll.on small{color:#30270f}.dayBlock{margin-top:15px;border-top:1px solid #383530;padding-top:9px}.dayBlock h3{margin:6px 0}.dayLine{padding:7px 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}.timeChips{display:flex;flex-wrap:wrap;gap:5px}.timeChips button,.timeChips span{margin:0;padding:8px 10px;display:inline-flex;align-items:center;min-height:38px;font:500 14px system-ui;font-variant-numeric:tabular-nums;border-radius:9px}.timeChips span{background:#292a2c}.timeChips button{color:#f4d899;background:#342b1e;border-color:#78603c}
 header b.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;width:44px;height:44px;letter-spacing:1px;font:bold 15px/.94 Georgia;padding:0 0 0 1px;color:#f1d298;background:linear-gradient(135deg,#342c1d,#12100e);border-color:#dabb7f}header b.seal span+span{border-top:1px solid #ab8a51;margin-top:2px;padding-top:1px}.simClock{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0}.simClock label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.simClock input{width:auto;min-width:140px}.simClock button{margin:0}.eventDone{padding:12px 14px;background:#202d22;color:#caefc9;border-left:3px solid #83bc8f;margin:12px 0;border-radius:6px;font-weight:600}
 button.removePoll{margin-top:12px;border:1px solid #a14a50;background:#3c1e23;color:#ffc0bd;font-weight:650}button.removePoll:hover{background:#61252b}#hint8{position:fixed;right:14px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:7;max-width:calc(100% - 28px)}#hint8 small{background:#19191aea;border-radius:14px;padding:5px 10px;pointer-events:none}#hint8:not(:has(button)){pointer-events:none}#hint8 .view{background:#211e18;border:1px solid #b89a60;border-radius:12px}
+.pixPanel{border-color:#655233;background:linear-gradient(125deg,#242018,#151515 70%)}.pixPanel h2{margin:0}.pixOwner,.pixField{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 0;flex-wrap:wrap}.pixField{border-top:1px solid #484034}.pixField>div{flex:1;min-width:125px;overflow-wrap:anywhere}.pixField button{min-width:88px}.pixField small,.pixOwner small{display:inline-block;margin-bottom:4px}#pixFeedback{color:#acffd0;font-size:13px}@media(max-width:480px){.pixField{font-size:14px}.pixPanel .row{align-items:flex-start;flex-direction:column}.pixOwner{gap:10px}}
 </style>
 <header><span><b class="seal" aria-label="GGVR"><span>GG</span><span>VR</span></b> The Crias Club</span><div id=year></div></header><nav id=menu></nav><div role=status id=notice hidden></div><main id=app></main><div id=busy hidden>Atualizando…</div>
 <script>
@@ -27,6 +28,7 @@ function blank(){return {pay:{},gain:{},slots:{},polls:[],event:''}}
 let actor=0,preview=-1
 const months='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ')
 const tips={
+'Pix do clube':'Copie uma das chaves e cole na opção Pix do seu banco. Confira o nome e a instituição antes de confirmar. Bruno atualiza os pagamentos manualmente.',
 'Meus meses':'Faltam inclui os meses futuros. Só fica em atraso depois do dia 15. Bruno registra os pagamentos. Se um Pix ainda não apareceu, fale com ele.',
 'Pagamentos do grupo':'Cada linha é um participante. O rendimento é a soma dos ganhos lançados por Bruno. O percentual divide essa soma pelos aportes confirmados, sem ajuste pelas datas.',
 'Agenda':'Toque em um dia e marque todos os horários em que pode ir. Cada toque atualiza a agenda automaticamente. Toque outra vez para desmarcar. Os números nos dias contam pessoas distintas, mesmo que tenham escolhido vários horários. Todos podem ver suas escolhas.',
@@ -268,6 +270,22 @@ function login(code=false){app.innerHTML='<article><br>Bem-vindo ao<h1>The Crias
 async function photo(f){if(!f)return;try{let b=await createImageBitmap(f),c=document.createElement('canvas');c.width=c.height=144;let s=Math.min(b.width,b.height);c.getContext('2d').drawImage(b,(b.width-s)/2,(b.height-s)/2,s,s,0,0,144,144);await run('photo',{src:c.toDataURL('image/jpeg',.8)})}catch(e){alert('Não foi possível preparar a foto. Escolha uma imagem JPG ou PNG.')}}
 function paid(i,j){return !!D.pay[i+'-'+j]}
 function late(j){return today()>Y+'-'+pad(j+1)+'-15'}
+function pixBlock(){
+ const info=D.paymentInfo
+ if(!info?.key||!info?.email)return '<section><h2>Pix do clube</h2>Dados indisponíveis. Confirme a chave com Bruno antes de pagar.</section>'
+ const field=(name,id)=>'<div class="pixField"><div><small>'+name+'</small><div id="pix-'+id+'">'+esc(info[id])+'</div></div>'+button('Copiar',"copyPix(this,'"+id+"')",id==='key'?'on':'')+'</div>'
+ return '<section class="pixPanel"><div class=row><h2>Pix do clube</h2><small>R$ 40,00 por mês · Até dia 15</small></div><div class="pixOwner"><div><small>Beneficiário</small><br><b>'+esc(info.recipient)+'</b></div><div><small>Instituição</small><br><b>'+esc(info.bank)+'</b></div></div>'+field('Chave aleatória · principal','key')+field('Chave de e-mail','email')+'<div role=status id=pixFeedback></div></section>'
+}
+async function copyPix(btn,id){
+ const value=D.paymentInfo[id]
+ try{
+  await navigator.clipboard.writeText(value)
+  btn.textContent='Copiada ✓'
+  el('pixFeedback').textContent=(id==='key'?'Chave aleatória':'Chave de e-mail')+' copiada.'
+  setTimeout(()=>{btn.textContent='Copiar'},2200)
+ }catch(e){prompt('Selecione e copie a chave Pix',value)}
+}
+
 function home(total,gain){
  const open=i=>M.map((_,j)=>j).filter(j=>!paid(i,j)),due=i=>open(i).filter(late)
  const left=open(u).length,lateNames=N.map((n,i)=>due(i).length?'<div class="row line"><b>'+n+'</b><span>'+due(i).map(j=>M[j]).join(', ')+'</span><b>'+money(due(i).length*40)+'</b></div>':'').join('')
@@ -327,7 +345,7 @@ let count=Object.values(D.pay).filter(Boolean).length,total=count*40,gain=Object
 year.innerHTML=actor!==0?'':'<select aria-label="Ano da carteira" onchange="if(pendingVotes()||!canLeave()){this.value=Y;note(`Aguarde a confirmação dos votos antes de mudar o ano.`);return}Y=+this.value;day=Y+\'-12-18\';run()">'+Array.from({length:Math.max(4,Y-2025)},(_,i)=>'<option '+(Y===2027+i?'selected':'')+'>'+(2027+i)+'</option>').join('')+'</select>'
 menu.innerHTML=[0,2,3,...(actor===0&&preview<0?[5]:[])].map(i=>button('<i>'+['⌂','','◷','☷','','⚙'][i]+'</i>'+['Início','','Agenda','Enquetes','','Gestão'][i],'if(canLeave()||(pendingPay()&&[0,5].includes('+i+'))){p='+i+';render();scrollTo(0,0)}',p===i?'on':'')).join('')
 let html='<div class="row tools"><span>'+N[u]+'</span></div>'
-if(p===0)html+=eventSummary()+home(total,gain)
+if(p===0)html+=eventSummary()+home(total,gain)+pixBlock()
 if(p===2)html+=agenda()
 if(p===3)html+=polls()
 if(p===5&&actor===0&&preview<0)html+='<section><h2>Registrar pagamentos</h2>Toque em + para dar baixa de R$ 40. Toque em ✓ para desfazer.<b id=payInfo>'+payInfo()+'</b>'+grid()+'</section><section><h2>Rendimento de '+M[m]+'</h2>'+month+' Informe o ganho do mês em reais. O valor substitui o anterior.<input id=amt type=number step=.01 value="'+(D.gain[m]||0)+'">'+button('Salvar rendimento',"run('gain',{m,amount:Number(amt.value)})")+'</section><section><h2>Amigo oculto</h2><label>Data em '+Y+'<input type=date id=eventDate required min="'+Y+'-01-01" max="'+Y+'-12-31" value="'+D.event.slice(0,10)+'"></label><label>Hora de Brasília<input type=time required step=60 id=eventTime value="'+D.event.slice(11,16)+'"></label>'+button(D.event?'Alterar data':'Definir data','dateSave()','on')+(D.event?button('Remover data','clearEvent()','removePoll'):'')+eventSummary()+'</section>'
