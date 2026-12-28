@@ -19,6 +19,7 @@ article{padding:30px;background:linear-gradient(112deg,#231f17,#141311 85%);bord
 header b.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;width:44px;height:44px;letter-spacing:1px;font:bold 15px/.94 Georgia;padding:0 0 0 1px;color:#f1d298;background:linear-gradient(135deg,#342c1d,#12100e);border-color:#dabb7f}header b.seal span+span{border-top:1px solid #ab8a51;margin-top:2px;padding-top:1px}.simClock{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0}.simClock label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.simClock input{width:auto;min-width:140px}.simClock button{margin:0}.eventDone{padding:12px 14px;background:#202d22;color:#caefc9;border-left:3px solid #83bc8f;margin:12px 0;border-radius:6px;font-weight:600}
 button.removePoll{margin-top:12px;border:1px solid #a14a50;background:#3c1e23;color:#ffc0bd;font-weight:650}button.removePoll:hover{background:#61252b}#hint8{position:fixed;right:14px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:7;max-width:calc(100% - 28px)}#hint8 small{background:#19191aea;border-radius:14px;padding:5px 10px;pointer-events:none}#hint8:not(:has(button)){pointer-events:none}#hint8 .view{background:#211e18;border:1px solid #b89a60;border-radius:12px}
 .pixPanel{border-color:#655233;background:linear-gradient(125deg,#242018,#151515 70%)}.pixPanel h2{margin:0}.pixOwner,.pixField{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 0;flex-wrap:wrap}.pixField{border-top:1px solid #484034}.pixField>div{flex:1;min-width:125px;overflow-wrap:anywhere}.pixField button{min-width:88px}.pixField small,.pixOwner small{display:inline-block;margin-bottom:4px}#pixFeedback{color:#acffd0;font-size:13px}@media(max-width:480px){.pixField{font-size:14px}.pixPanel .row{align-items:flex-start;flex-direction:column}.pixOwner{gap:10px}}
+.sign{max-width:445px!important;margin:9vh auto!important;padding:clamp(20px,5vw,36px);background:linear-gradient(145deg,#26221b,#151515 75%);border:1px solid #6c5835}.sign h2{font:34px Georgia;color:#f1d296;margin-bottom:25px}.wide{width:100%;min-height:50px;font-size:16px;margin:8px 0}.sign small{display:block;margin:15px 0}.sign input{font-size:19px;letter-spacing:2px;padding:15px}#warning{color:#ffc1b5;margin-top:12px}#warning:empty{display:none}#destination{color:#ebd5ac;overflow-wrap:anywhere}.profile{margin:10px 0;overflow-wrap:anywhere}.profile summary{font-size:15px}nav:empty{display:none}
 </style>
 <header><span><b class="seal" aria-label="GGVR"><span>GG</span><span>VR</span></b> The Crias Club</span><div id=year></div></header><nav id=menu></nav><div role=status id=notice hidden></div><main id=app></main><div id=busy hidden>Atualizando…</div>
 <script>
@@ -263,10 +264,43 @@ if(['poll','closePoll','cancelPoll','deletePoll'].includes(action))return fast(a
 if(preview>=0&&action!=="read")return alert("Prévia somente leitura. Volte à Gestão para fazer alterações.")
 busy.hidden=false
 try{
-{let r=await(await fetch(API,{method:'POST',body:JSON.stringify({action,data,token,Y})})).json();if(r.error)throw Error(r.error);if(action==='send'){login(true);return}if(r.token)sessionStorage.token=token=r.token;actor=r.u;u=preview<0?actor:preview;if(action==="verify"||!D?.pay)who=u;D=r.D||{};if(r.D&&r.version!==8)throw Error('Atualize a implantação do Apps Script para a versão 8.');if(!r.D){app.innerHTML='<section><h2>Sua foto de perfil</h2>Escolha uma foto sua. Todos os integrantes poderão vê-la. <input type=file accept="image/*" onchange="photo(this.files[0])"></section>';return}}
-render()}catch(e){alert(e.message);if(!demo&&e.message.includes('Sessão'))logout()}finally{busy.hidden=true}}
+{let r=await(await fetch(API,{method:'POST',body:JSON.stringify({action,data,token,Y})})).json();if(r.error)throw Error(r.error);if(action==='send'){if(!r.delay)throw Error('Atualize a implantação do Apps Script para a versão 8.4.');login(true,r.delay);return}if(action==='verify')clearInterval(waitTimer);if(r.token)sessionStorage.token=token=r.token;actor=r.u;u=preview<0?actor:preview;if(action==="verify"||!D?.pay)who=u;D=r.D||{};if(r.D&&r.version!==8)throw Error('Atualize a implantação do Apps Script para a versão 8.');if(!r.D){app.innerHTML='<section><h2>Sua foto de perfil</h2>Escolha uma foto sua. Todos os integrantes poderão vê-la. <input type=file accept="image/*" onchange="photo(this.files[0])"></section>';return}}
+render()}catch(e){if(el('warning'))el('warning').textContent=e.message;else alert(e.message);if(!demo&&e.message.includes('Sessão'))logout()}finally{busy.hidden=true}}
 function logout(){if(pendingPay()||inFlight||syncing||dirty())return;sessionStorage.removeItem('token');location.reload()}
-function login(code=false){app.innerHTML='<article><br>Bem-vindo ao<h1>The Crias Club</h1></article><section><h2>Entrar</h2>'+(code?'Confira seu e-mail e a pasta de spam. O código vale por 10 minutos.<input autocomplete=one-time-code autocapitalize=none id=pin placeholder="Código de acesso">'+button('Confirmar',"run(\'verify\',{mail,code:pin.value.trim().toLowerCase()})")+button('Voltar','login()'):'<input type=email id=email placeholder="E-mail cadastrado">'+button('Receber código',"mail=email.value.trim().toLowerCase();run(\'send\',{mail})"))+'</section>';addTips()}
+const hints=["br\u2022\u2022\u2022\u2022@gmail.com", "af\u2022\u2022\u2022\u2022@gmail.com", "jv\u2022\u2022\u2022\u2022@gmail.com", "da\u2022\u2022\u2022\u2022@gmail.com", "gu\u2022\u2022\u2022\u2022@gmail.com", "ga\u2022\u2022\u2022\u2022@gmail.com", "ma\u2022\u2022\u2022\u2022@hotmail.com", "pe\u2022\u2022\u2022\u2022@gmail.com", "pl\u2022\u2022\u2022\u2022@gmail.com", "wa\u2022\u2022\u2022\u2022@outlook.com"]
+let chosen=-1,waitTimer
+function selectMember(value){
+ chosen=value===''?-1:Number(value)
+ el('destination').textContent=chosen<0?'':'Enviar para '+hints[chosen]
+ el('requestPin').disabled=chosen<0
+}
+function sendPin(){
+ if(!busy.hidden||chosen<0)return
+ run('send',{member:chosen})
+}
+function submitPin(){
+ if(!busy.hidden||chosen<0)return
+ const code=el('pin').value.trim().toLowerCase()
+ if(!/^[a-f0-9]{8}$/.test(code)){el('warning').textContent='Digite os 8 caracteres do código recebido.';return}
+ run('verify',{member:chosen,code})
+}
+function login(code=false,delay=60){
+ clearInterval(waitTimer)
+ app.innerHTML='<section class="sign"><h2>'+(code?'Olá, '+N[chosen]:'Quem é você?')+'</h2>'+(code?
+ '<p>Enviamos um código para <b>'+esc(hints[chosen])+'</b>. Ele vale por 10 minutos.</p><form onsubmit="event.preventDefault();submitPin()"><label>Código de acesso<input id="pin" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" placeholder="8 caracteres" required></label><button class="on wide">Entrar</button></form><small>Não chegou? Confira a pasta de spam.</small><div class=row><button onclick="login()">Trocar nome</button><button id=resend onclick="sendPin()">Reenviar</button></div>':
+ '<form onsubmit="event.preventDefault();sendPin()"><label>Seu nome<select class=wide id=member onchange="selectMember(this.value)" required><option value="">Selecione seu nome</option>'+options(N,chosen)+'</select></label><p id=destination></p><button class="wide on" id=requestPin disabled>Receber código</button></form>')+'<div role=alert id=warning></div></section>'
+ if(!code){selectMember(chosen<0?'':chosen);return}
+ el('pin').focus()
+ const until=Date.now()+delay*1000
+ function refresh(){
+  const b=el('resend')
+  if(!b){clearInterval(waitTimer);return}
+  const left=Math.max(0,Math.ceil((until-Date.now())/1000))
+  b.disabled=left>0;b.textContent=left?'Reenviar em '+left+'s':'Reenviar'
+  if(!left)clearInterval(waitTimer)
+ }
+ waitTimer=setInterval(refresh,1000);refresh()
+}
 async function photo(f){if(!f)return;try{let b=await createImageBitmap(f),c=document.createElement('canvas');c.width=c.height=144;let s=Math.min(b.width,b.height);c.getContext('2d').drawImage(b,(b.width-s)/2,(b.height-s)/2,s,s,0,0,144,144);await run('photo',{src:c.toDataURL('image/jpeg',.8)})}catch(e){alert('Não foi possível preparar a foto. Escolha uma imagem JPG ou PNG.')}}
 function paid(i,j){return !!D.pay[i+'-'+j]}
 function late(j){return today()>Y+'-'+pad(j+1)+'-15'}
@@ -344,7 +378,7 @@ function render(){
 let count=Object.values(D.pay).filter(Boolean).length,total=count*40,gain=Object.values(D.gain).reduce((a,b)=>a+b,0),month='<select aria-label="Mês" onchange="m=+this.value;render()">'+options(M,m)+'</select>',missing=N.filter((_,i)=>!paid(i,m)),person='<select onchange="who=+this.value;render()">'+options(N,who)+'</select>',days=D.event?Math.ceil((Date.parse(D.event+'-03:00')-(demo?Date.parse(today()):Date.now()))/86400000):0
 year.innerHTML=actor!==0?'':'<select aria-label="Ano da carteira" onchange="if(pendingVotes()||!canLeave()){this.value=Y;note(`Aguarde a confirmação dos votos antes de mudar o ano.`);return}Y=+this.value;day=Y+\'-12-18\';run()">'+Array.from({length:Math.max(4,Y-2025)},(_,i)=>'<option '+(Y===2027+i?'selected':'')+'>'+(2027+i)+'</option>').join('')+'</select>'
 menu.innerHTML=[0,2,3,...(actor===0&&preview<0?[5]:[])].map(i=>button('<i>'+['⌂','','◷','☷','','⚙'][i]+'</i>'+['Início','','Agenda','Enquetes','','Gestão'][i],'if(canLeave()||(pendingPay()&&[0,5].includes('+i+'))){p='+i+';render();scrollTo(0,0)}',p===i?'on':'')).join('')
-let html='<div class="row tools"><span>'+N[u]+'</span></div>'
+let html='<details class="profile"><summary>'+N[u]+' · Meu perfil</summary>'+(D.photos?.[u]?'<img alt="Minha foto" src="'+D.photos[u]+'">':'')+esc(D.myEmail||'')+'</details>'
 if(p===0)html+=eventSummary()+home(total,gain)+pixBlock()
 if(p===2)html+=agenda()
 if(p===3)html+=polls()
