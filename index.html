@@ -1,0 +1,336 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Crias Club</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1020px;background:#f6f5ef;color:#201c34;font:16px system-ui;padding:20px 16px 100px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:950;font-size:21px;letter-spacing:-1px}header b{background:#ff784e;padding:6px 10px;border-radius:14px;transform:rotate(-8deg);display:inline-block}button,input,select{font:inherit;color:inherit;border:1px solid #dedbe6;border-radius:13px;padding:11px;background:white;max-width:100%;margin:3px 0}button{cursor:pointer;font-weight:700}button:hover{border-color:#6744eb}.on,button:active{background:#251e3b;color:white}nav{margin:20px 0}nav button{flex:1;background:none;border:none;font-size:14px}section,article{background:white;border-radius:23px;padding:21px;margin:14px 0;overflow-wrap:anywhere}article{background:#5937dc;color:white;position:relative;overflow:hidden}article:after{content:'✳';position:absolute;right:2%;top:-55px;font:bold 178px Arial;color:#c5fb67;transform:rotate(14deg);pointer-events:none}h1{font-size:clamp(32px,6vw,52px);letter-spacing:-2px;margin:7px 0 25px;position:relative;z-index:1;width:fit-content;background:#5937dc}h2{letter-spacing:-1px;margin:6px 0 14px}small{font-size:13px;opacity:.8}progress{display:block;margin:12px 0;width:100%;height:12px;accent-color:#c5fb67}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{padding:17px;background:#d3f99d;border-radius:19px}.tile:nth-child(even){background:#ffdbc9}.tile strong{display:block;font-size:21px}.line{padding:11px 0;border-bottom:1px solid #eee}.pic,img{width:36px;height:36px;border-radius:50%;background:#e7e0ff;display:inline-grid;place-items:center;object-fit:cover;vertical-align:middle;margin-right:5px}.ok,.bad,.wait{padding:5px 9px;border-radius:10px;font-size:13px;background:#d9f7e6;color:#116046}.bad{background:#ffe3dd;color:#a6261e}.wait{background:#fff2c8;color:#715200}.scroll{overflow:auto}td,th{padding:9px;text-align:center}th:first-child{position:sticky;left:0;background:white}#busy{position:fixed;inset:0;background:#ffffffcc;text-align:center;padding-top:40vh;z-index:10}input{width:100%}button i{display:block;font:21px Arial} @media(max-width:720px){nav{position:fixed;bottom:0;left:0;right:0;background:white;margin:0;padding:6px 3px calc(6px + env(safe-area-inset-bottom));z-index:5;gap:0;box-shadow:0 -3px 20px #23133712}nav button{font-size:11px;padding:9px 2px}section{padding:15px}header{font-size:18px}.tile{padding:13px}.tile strong{font-size:18px}article:after{font-size:120px;top:-26px}}@media print{nav,button,header{display:none}.scroll{overflow:visible}td,th{padding:3px;font-size:11px}}
+:root{color-scheme:dark;--gold:#e8cb8c;--rim:#343332;--paper:#18191b;--dim:#b7b5ad}
+body{background:radial-gradient(ellipse at top,#211e18 0,transparent 480px),#0d0e10;color:#f5f1e9;max-width:1100px;font:15px/1.5 system-ui;padding-top:26px}
+header{font:small-caps 26px Georgia;letter-spacing:1px;color:var(--gold)}header b{display:inline-grid;place-items:center;font:italic 23px Georgia;letter-spacing:-4px;transform:none;border:1px solid #b99755;outline:1px solid #725e39;outline-offset:3px;width:39px;height:39px;background:none;border-radius:50%;padding:0 5px 0 0;margin:0 10px 0 4px}
+button,select,input,textarea{font:500 14px system-ui;min-height:42px;background:#222326;color:#faf7ef;border:1px solid #403f3b;border-radius:10px;padding:11px;max-width:100%}textarea{width:100%;resize:vertical}button:hover,select:hover{border-color:var(--gold)}button:disabled{opacity:.55;cursor:default}.on,button:active{color:#181308;background:linear-gradient(118deg,#f8e5b7,#cba561);border-color:#ebcc91;font-weight:700}button+button{margin-left:5px}
+nav{background:#141517;border:1px solid #302f2e;border-radius:15px;padding:5px;gap:0}nav button{border:0;background:none;margin:0;color:#bbb9b3}nav button.on{background:#30291d;color:var(--gold);box-shadow:inset 0 0 0 1px #705c35}nav i{color:var(--gold);margin-bottom:4px}nav:empty{display:none}
+section,article,.tile{border:1px solid var(--rim);background:var(--paper);border-radius:18px}
+article{padding:30px;background:linear-gradient(112deg,#231f17,#141311 85%);border-color:#7a6742;isolation:isolate;color:var(--gold)}article:after{content:"";position:absolute;z-index:-1;inset:-55% -20% -60% 39%;background:repeating-radial-gradient(ellipse at center,transparent 0 8px,#cbaa612e 9px,transparent 10px);transform:rotate(-25deg) scaleY(.66);mask-image:linear-gradient(90deg,transparent,black)}h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.5px}h1{background:none;color:#f5e5c0;font-size:clamp(32px,6vw,55px)}h2{font-size:25px}h3{font-size:21px;color:var(--gold)}progress{accent-color:var(--gold);height:8px}progress::-webkit-progress-bar{background:#40392c}progress::-webkit-progress-value{background:var(--gold)}.tile,.tile:nth-child(even){background:#18191b;color:var(--dim)}.tile strong{color:var(--gold);font:26px Georgia;margin-top:6px}.line{border-color:#333}.pic,th:first-child{background:#272521;color:var(--gold)}.ok{background:#18352c;color:#9ce5bd}.bad{background:#422426;color:#ffc0b5}.wait{background:#393021;color:#edcf91}small,a,summary{color:var(--gold);opacity:1}summary{cursor:pointer;padding:10px 0}#busy{background:#0d0e10dc;color:var(--gold)}.tools{flex-wrap:wrap}.tools button,.tools select{font-size:13px;padding:8px}.view{background:#211e18;padding:10px;margin:12px 0;border-left:2px solid var(--gold)}.tip{color:var(--gold);border-radius:50%;width:28px;height:28px;min-height:0;padding:0;vertical-align:middle;margin-left:8px;font:bold 16px Georgia}.guide{background:#27241c;color:#efe1c2;border-radius:10px;padding:14px;margin:10px 0;font-size:15px}.planner{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}.planner section{min-width:0}.cal,.times{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}.cal button,.times button{margin:0;padding:5px 1px;min-height:64px;font-size:16px}.cal span{color:var(--dim);font-size:12px;padding:8px 0}.cal em,.times em{display:block;font:11px system-ui;min-height:15px}.mine{border-color:#d9b673;color:var(--gold);background:#30281b}.cal .on{color:#171208;background:var(--gold)}.times{grid-template-columns:repeat(3,1fr)}.times button{font-size:14px;min-height:51px}.times em{font-size:12px}.planner h3{margin:13px 0 7px}.poll{display:flex;width:100%;justify-content:space-between;text-align:left;gap:10px;margin:7px 0!important;overflow-wrap:anywhere}.poll:disabled{opacity:1}.poll b{white-space:nowrap}.line.row{flex-wrap:wrap}.line.row>button{font-size:12px;padding:7px}.grid{min-width:0}#app>section:only-child{max-width:720px;margin:20px auto}hr{border:0;border-top:1px solid #454136}
+@media(max-width:780px){.planner{display:block}.cal{gap:4px}.cal button{min-height:51px;font-size:14px}.planner h2{font-size:21px}header{font-size:19px;letter-spacing:0}article{padding:19px}.tile strong{font-size:19px}.tools{gap:5px}nav{border-radius:15px 15px 0 0;padding-bottom:calc(7px + env(safe-area-inset-bottom))}nav button,nav button+button{margin:0;font-size:10px;padding:9px 0}body{padding-left:12px;padding-right:12px}section{padding:14px}.planner section{scroll-margin-top:10px}.tools select{max-width:100%}}
+@media print{.tools,.view,.tip,.guide{display:none!important}*{color:black!important;background:white!important}}
+#app>h2{margin:22px 0 6px;font-size:30px}#app>h2+.guide{margin-bottom:14px}.tools>span{font-family:Georgia;font-size:19px;color:var(--gold)}#app .tip{display:inline-flex;align-items:center;justify-content:center;line-height:1}nav i{font-style:normal}nav button{cursor:pointer}section p{overflow-wrap:anywhere}.cal button{font-variant-numeric:tabular-nums}.cal button:hover{background:#473a23;color:white}.times button.mine{box-shadow:inset 0 -3px #d9b673}.planner .line{font-size:14px}.planner .line b{color:#f0d6a1}
+#notice{position:sticky;top:6px;z-index:3;background:#332b19;color:#ffe4a1;border:1px solid #917341;padding:10px;border-radius:10px}input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-color:#d3ab5e}.opt{display:block;margin:12px 0}.saver{padding:10px 0;position:sticky;bottom:0;background:#18191b;z-index:2}.saver button{margin:3px}.saver small{display:block}@media(max-width:720px){.saver{bottom:calc(72px + env(safe-area-inset-bottom))}}
+ .finance{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}.finance h1{margin:3px 0;font-size:clamp(34px,5vw,48px)}.finance strong{display:block;font:28px Georgia;color:#fae5bb}.months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:14px 0}.months div,td{padding:8px 2px;border-radius:6px;text-align:center;font-size:14px;font-weight:650}.future{background:#26272a;color:#c4c3bd}.scroll table{width:100%;border-spacing:4px;min-width:680px}td{min-width:39px}.you th:first-child{box-shadow:inset 3px 0 #ddbb72}th:first-child{white-space:nowrap;text-align:left;padding:6px}th img{width:25px;height:25px}.swipe{display:none}.planner h3{margin-top:5px}.saver{border-top:1px solid #746443}.row{flex-wrap:wrap}@media(max-width:760px){.months{grid-template-columns:repeat(6,1fr)}.swipe{display:block}.finance strong{font-size:21px}.months div{font-size:12px}.row{gap:6px}nav button{font-size:12px}.finance h1{font-size:34px}.scroll table{border-spacing:3px}}
+.timeRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.timeRow button{color:var(--gold);font-size:13px}.times button em{font-size:12px;margin-top:4px}#hours summary{font-size:14px}
+.checks td{padding:0}.checks button{min-width:39px;width:100%;font-size:18px;padding:7px 2px;margin:0}.checks button[aria-pressed=true]{background:#d8b875;color:#15130f;font-weight:bold}.checks th{position:sticky;top:0;background:#18191b;z-index:1}.checks th:first-child{left:0;z-index:2}.checks thead th:first-child{z-index:3}.checks tbody th{top:auto}.scroll:has(.checks){max-height:62vh}.checks button:focus-visible{outline:2px solid white}#payInfo{display:block;margin:12px 0;font-size:17px;color:var(--gold)}
+.status{display:inline-block;font:800 13px system-ui;padding:6px 13px;border-radius:8px;letter-spacing:.2px}.opened{background:#104c34;color:#acffd0;border:1px solid #277752}.closed{background:#63242b;color:#ffd4d3;border:1px solid #a4414a}.poll.on small{color:#30270f}.dayBlock{margin-top:15px;border-top:1px solid #383530;padding-top:9px}.dayBlock h3{margin:6px 0}.dayLine{padding:7px 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}.timeChips{display:flex;flex-wrap:wrap;gap:5px}.timeChips button,.timeChips span{margin:0;padding:8px 10px;display:inline-flex;align-items:center;min-height:38px;font:500 14px system-ui;font-variant-numeric:tabular-nums;border-radius:9px}.timeChips span{background:#292a2c}.timeChips button{color:#f4d899;background:#342b1e;border-color:#78603c}
+header b.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;width:44px;height:44px;letter-spacing:1px;font:bold 15px/.94 Georgia;padding:0 0 0 1px;color:#f1d298;background:linear-gradient(135deg,#342c1d,#12100e);border-color:#dabb7f}header b.seal span+span{border-top:1px solid #ab8a51;margin-top:2px;padding-top:1px}.simClock{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0}.simClock label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.simClock input{width:auto;min-width:140px}.simClock button{margin:0}.eventDone{padding:12px 14px;background:#202d22;color:#caefc9;border-left:3px solid #83bc8f;margin:12px 0;border-radius:6px;font-weight:600}
+button.removePoll{margin-top:12px;border:1px solid #a14a50;background:#3c1e23;color:#ffc0bd;font-weight:650}button.removePoll:hover{background:#61252b}#hint8{position:fixed;right:14px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:7;max-width:calc(100% - 28px)}#hint8 small{background:#19191aea;border-radius:14px;padding:5px 10px;pointer-events:none}#hint8:not(:has(button)){pointer-events:none}#hint8 .view{background:#211e18;border:1px solid #b89a60;border-radius:12px}
+</style>
+<header><span><b class="seal" aria-label="GGVR"><span>GG</span><span>VR</span></b> The Crias Club</span><div id=year></div></header><nav id=menu></nav><div role=status id=notice hidden></div><main id=app></main><div id=busy hidden>Atualizando…</div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbx_3paYoZnKEAKueW9YCxqozfEr_DWOd2SjpR0EbE6hiwKvbxepfitoTuXOtH8WY8m2/exec',demo=!API,N='Bruno Tonin João Danilo Gustavo Duarte Matheus Pedrin Pedro Wayster'.split(' '),M='Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez'.split(' '),money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pad=n=>String(n).padStart(2,'0'),today=()=>demo?'2027-04-18':new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}),date=s=>s.slice(0,10).split('-').reverse().join('/')+' '+s.slice(11),options=(a,v)=>a.map((x,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+esc(x)+'</option>').join(''),button=(s,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+s+'</button>'
+let Y=Math.max(2027,+today().slice(0,4)),m=+today().slice(0,4)<2027?0:+today().slice(5,7)-1,u=0,p=0,who=0,day=Y+'-12-18',token=sessionStorage.token||'',D={},mail=''
+function blank(){return {pay:{},gain:{},slots:{},polls:[],event:''}}
+let actor=0,preview=-1
+const months='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ')
+const tips={
+'Meus meses':'Faltam inclui os meses futuros. Só fica em atraso depois do dia 15. Bruno registra os pagamentos. Se um Pix ainda não apareceu, fale com ele.',
+'Pagamentos do grupo':'Cada linha é um participante. O rendimento é a soma dos ganhos lançados por Bruno. O percentual divide essa soma pelos aportes confirmados, sem ajuste pelas datas.',
+'Agenda':'Toque em um dia e marque todos os horários em que pode ir. Cada toque atualiza a agenda automaticamente. Toque outra vez para desmarcar. Os números nos dias contam pessoas distintas, mesmo que tenham escolhido vários horários. Todos podem ver suas escolhas.',
+'Enquetes':'Crie uma pergunta com pelo menos duas opções. Em escolha única, outra opção substitui a anterior. Em múltipla escolha, cada toque marca ou desmarca uma opção. Cancelar remove sua própria enquete da lista. Bruno pode encerrar a votação e depois excluir a enquete e seus votos. Nenhum voto altera a data oficial.',
+'Registrar pagamento':'Escolha uma pessoa e um mês. Confirme o crédito antes de dar baixa. Se errar, escolha a mesma parcela e desfaça a baixa.',
+'Rendimento':'Informe só o ganho ou a perda daquele mês. Salvar substitui o valor anterior, sem somar duas vezes.',
+'Amigo oculto':'A data escolhida aqui vale para todos e inicia a contagem regressiva. Confira antes as disponibilidades na Agenda.',
+'Entrar':'Use o e-mail cadastrado com Bruno. Digite o código recebido em até dez minutos. Confira o spam. O primeiro acesso pede uma foto que ficará visível ao grupo.'}
+function guide(k){let id='g'+Object.keys(tips).indexOf(k);return '<button class="tip" aria-label="Ajuda sobre '+k+'" aria-expanded="false" onclick="let el=document.getElementById(\''+id+'\');el.hidden=!el.hidden;this.setAttribute(\'aria-expanded\',!el.hidden)">?</button>'}
+function addTips(){app.querySelectorAll('h2').forEach(h=>{let k=Object.keys(tips).find(key=>h.textContent.startsWith(key));if(!k)return;h.insertAdjacentHTML('beforeend',guide(k));let target=h.parentElement.classList.contains('row')?h.parentElement:h;target.insertAdjacentHTML('afterend','<div class="guide" hidden id="g'+Object.keys(tips).indexOf(k)+'">'+tips[k]+'</div>')})}
+function changeDay(t,focus=false){day=t;render();if(focus&&innerWidth<=780)document.getElementById('hours').scrollIntoView({behavior:'smooth'})}
+function people(n){return n===0?'Ninguém':n===1?'1 pessoa':n+' pessoas'}
+function agenda(){
+ const mm=+day.slice(5,7),prefix=day.slice(0,8),entries=Object.entries(D.slots).filter(([t,a])=>a.length).sort(([x,a],[y,b])=>b.length-a.length||x.localeCompare(y))
+ let cells='<span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>'+'<i></i>'.repeat(new Date(Y,mm-1,1).getDay())
+ for(let i=1;i<=new Date(Y,mm,0).getDate();i++){
+  let t=prefix+pad(i),set=new Set(entries.filter(([x])=>x.startsWith(t)).flatMap(([,a])=>a))
+  cells+=button(i+'<em>'+(set.has(u)?'✓ ':'')+(set.size||'')+'</em>',"changeDay('"+t+"',true)",t===day?'on':set.has(u)?'mine':'')
+ }
+ const group=(from,to)=>'<div class=times>'+Array.from({length:to-from},(_,n)=>{let hour=pad(n+from)+':00',t=day+'T'+hour,a=D.slots[t]||[],mine=a.includes(u);return button((mine?'✓ ':'')+hour+'<em>'+people(a.length)+'</em>',"tick('"+t+"')",mine?'mine':'')}).join('')+'</div>'
+ const dates=[...new Set(entries.map(([t])=>t.slice(0,10)))]
+ function grouped(d,heading=true){
+  const groups=new Map()
+  for(const [t,a] of entries.filter(([t])=>t.startsWith(d)).sort(([a],[b])=>a.localeCompare(b))){
+   const ids=[...a].sort((x,y)=>x-y),key=ids.join(',')
+   if(!groups.has(key))groups.set(key,{ids,times:[]})
+   groups.get(key).times.push(t)
+  }
+  if(!groups.size)return ''
+  return '<div class="dayBlock">'+(heading?'<h3>'+d.split('-').reverse().join('/')+'</h3>':'')+[...groups.values()].sort((a,b)=>b.ids.length-a.ids.length).map(({ids,times})=>{
+   const own=ids.includes(actor)&&preview<0
+   return '<div class=dayLine><div><small>'+people(ids.length)+'</small> · '+ids.map(i=>N[i]).join(', ')+'</div><div class=timeChips>'+times.map(t=>own?'<button aria-label="Desmarcar '+date(t)+'" onclick="tick(\''+t+'\')">'+t.slice(11,16)+' ×</button>':'<span>'+t.slice(11,16)+'</span>').join('')+'</div></div>'
+  }).join('')+'</div>'
+ }
+ const summary=dates.map(d=>grouped(d))
+ const errorBox=failed?'<div class=view>Alterações sem confirmação. '+button('Tentar novamente','syncChoices()')+button('Entrar de novo','reloadChoices()')+'</div>':''
+ return '<h2>Agenda</h2>'+errorBox+eventSummary()+'<div class=planner><section><h3>1 · Escolha um dia</h3><div class=row><button aria-label="Mês anterior" '+(mm===1?'disabled':'')+' onclick="changeDay(\''+Y+'-'+pad(mm-1)+'-01\')">‹</button><h2>'+months[mm-1]+' '+Y+'</h2><button aria-label="Próximo mês" '+(mm===12?'disabled':'')+' onclick="changeDay(\''+Y+'-'+pad(mm+1)+'-01\')">›</button></div><div class=cal>'+cells+'</div><p><small>✓ Sua disponibilidade · Número de pessoas no dia</small></p></section><section id=hours><h3>2 · Marque seus horários</h3><h2>'+day.slice(8)+' de '+months[mm-1].toLowerCase()+'</h2>Salva automaticamente. Toque de novo para desmarcar. Horário de Brasília.<h3>Tarde</h3>'+group(12,18)+'<h3>Início da noite</h3>'+group(18,21)+'<details id=other><summary>Outros horários · manhã, madrugada e noite</summary>'+group(7,12)+group(21,24)+group(0,7)+'</details>'+(grouped(day,false)||'<p>Ninguém marcou este dia ainda.</p>')+'</section></div><section><h2>Melhores horários</h2><small>O × remove sua marcação naquele horário.</small>'+(summary.slice(0,3).join('')||'Aguardando as primeiras escolhas.')+(summary.length>3?'<details id=allTimes><summary>Ver outros dias</summary>'+summary.slice(3).join('')+'</details>':'')+'<p>Ainda sem resposta · '+(N.filter((_,i)=>!entries.some(([,a])=>a.includes(i))).join(', ')||'ninguém')+'</p></section>'
+}
+let edits={},inFlight=false,reference='',lastDraft=''
+const dirty=()=>Object.keys(edits).length>0
+const el=id=>document.getElementById(id)
+function note(t){el('notice').textContent=t;el('notice').hidden=!t}
+function canLeave(){if(pendingPay())return false;if(pendingPay()||inFlight||syncing||dirty()){note(failed?'Sem confirmação. Tente novamente ou entre de novo.':'Aguarde a confirmação do servidor.');return false}note('');return true}
+window.addEventListener('beforeunload',e=>{if(pendingPay()||inFlight||syncing||dirty()){e.preventDefault();e.returnValue=''}})
+let syncing=false,clock,failed=''
+function repaintAgenda(){
+ const open=el('other')?.open,all=el('allTimes')?.open
+ render()
+ if(open&&el('other'))el('other').open=true
+ if(all&&el('allTimes'))el('allTimes').open=true
+}
+function applyChoice(t,s){
+ const a=(D.slots[t]||[]).filter(i=>i!==actor)
+ if(s)a.push(actor)
+ if(a.length)D.slots[t]=a
+ else delete D.slots[t]
+}
+function tick(t){
+ if(preview>=0||inFlight||pendingPay())return
+ edits[t]=!(D.slots[t]||[]).includes(actor)
+ applyChoice(t,edits[t])
+ failed=''
+ repaintAgenda()
+ note('Salvando automaticamente…')
+ clearTimeout(clock)
+ clock=setTimeout(syncChoices,280)
+}
+async function syncChoices(){
+ if(syncing||!dirty())return
+ syncing=true
+ failed=''
+ const send=edits
+ edits={}
+ note('Salvando automaticamente…')
+ try{
+  const changes=Object.entries(send).map(([time,selected])=>({time,selected}))
+  const response=await fetch(API,{method:'POST',body:JSON.stringify({action:'slots',data:{client:8,changes},token,Y}),signal:AbortSignal.timeout(45000)})
+  const r=await response.json()
+  if(r.error||r.version!==8||!r.patch?.slots)throw Error(r.error||'Resposta inválida.')
+  D.slots=r.patch.slots
+  for(const [t,s] of Object.entries(edits))applyChoice(t,s)
+ }catch(e){
+  edits={...send,...edits}
+  failed=e.message
+  clearTimeout(clock)
+ }finally{syncing=false}
+ if(failed){
+  note(failed.includes('Sessão')?'Sessão expirada. Entre novamente e confira os horários.':'Sem confirmação. Verifique a internet e tente novamente.')
+  repaintAgenda()
+ }else if(dirty())syncChoices()
+ else{note('Horários atualizados.');repaintAgenda()}
+}
+function reloadChoices(){if(confirm('Recarregar a agenda do servidor? Alterações sem confirmação podem ser perdidas.')){edits={};failed='';if(token)sessionStorage.removeItem('token');location.reload()}}
+function eventSummary(){
+ if(!D.event)return '<p><small>Amigo oculto · Data a definir</small></p>'
+ const delta=Math.round((Date.parse(D.event.slice(0,10))-Date.parse(today()))/86400000)
+ return '<div class=eventDone role=status>Amigo oculto · '+date(D.event).replace(' ',' às ')+' (Brasília)'+(delta>1?' · Faltam '+delta+' dias':delta===1?' · Amanhã':delta===0?' · Hoje':'')+'</div>'
+}
+function clearEvent(){
+ if(actor!==0||!D.event)return
+ if(pendingPay()||inFlight)return alert('Aguarde o término da atualização.')
+ if(confirm('Remover a data de '+date(D.event)+' para todos? Os horários marcados pelo grupo serão mantidos.'))fast('event',{clear:true,previous:D.event})
+}
+function dateSave(){
+ if(pendingPay())return alert('Aguarde a confirmação das baixas antes de definir a data.')
+
+ const date=el('eventDate'),hour=el('eventTime')
+ if(!date.value||!date.checkValidity())return alert('Selecione uma data válida de '+Y+'. Para outro ano, use o seletor no topo.')
+ if(!hour.value||!hour.checkValidity())return alert('Informe o horário completo, por exemplo 18:30.')
+ fast('event',{time:date.value+'T'+hour.value.slice(0,5)})
+}
+function fillNames(){
+ const input=el('choices')
+ if(!input.value.trim()||confirm('Trocar as opções pelos dez nomes?'))input.value=N.join('\n')
+}
+async function fast(action,data){
+ if(pendingPay()||preview>=0)return
+ if(inFlight)return
+ inFlight=true
+ note(({poll:'Publicando enquete…',slots:'Salvando horários…',event:'Salvando data…'})[action]||'Salvando…')
+ let form=el('app').querySelectorAll('input,textarea,button,select,summary')
+ form.forEach(x=>{if(!x.disabled){x.dataset.frozen='1';x.disabled=true}})
+ try{
+  let r=await(await fetch(API,{method:'POST',body:JSON.stringify({action,data:{...data,client:8},token,Y}),signal:AbortSignal.timeout(60000)})).json()
+  if(r.error)throw Error(r.error)
+  if(r.version!==8||!r.patch)throw Error('Verifique se a implantação do Apps Script está na versão nova.')
+  Object.assign(D,r.patch);if(action==='event'&&D.event)day=D.event.slice(0,10)
+  if(action==='slots')edits={}
+  if(action==='poll')reference=''
+  render()
+  note(({deletePoll:'Enquete excluída.',poll:'Enquete publicada.',slots:'Horários salvos.',event:D.event?'Data confirmada · '+date(D.event):'Data removida. Os horários foram mantidos.'})[action]||'Alteração salva.')
+ }catch(err){note('Sem confirmação. '+err.message+' Confira antes de repetir.');if(err.message.includes('Sessão'))alert('Sessão expirada. Entre novamente.')}
+ finally{inFlight=false;form.forEach(x=>{if(x.dataset.frozen){x.disabled=false;delete x.dataset.frozen}})}
+}
+
+function newPoll(){
+ let q=document.getElementById('q').value.trim(),opts=document.getElementById('choices').value.split(/\n/).map(x=>x.trim()).filter(Boolean)
+ if(!q||opts.length<2||opts.length>10||opts.some(x=>x.length>90)||new Set(opts.map(x=>x.toLowerCase())).size!==opts.length)return alert('Escreva a pergunta e de 2 a 10 opções diferentes, uma por linha, com até 90 caracteres cada.')
+ const draft={q,opts,multi:el('multi').checked,secret:el('secret').checked,blind:el('blind').checked}
+ if(!reference||JSON.stringify(draft)!==lastDraft)reference=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
+ lastDraft=JSON.stringify(draft)
+ run('poll',{...draft,ref:reference})
+}
+function removeClosed(id){
+ const poll=D.polls[id]
+ if(actor!==0||preview>=0||!poll?.closed||poll.cancelled)return
+ if(confirm('Excluir “'+poll.q+'”? A pergunta, as opções e os votos serão removidos para todos. Esta ação não pode ser desfeita.'))run('deletePoll',{id})
+}
+function finish(id,action){if(confirm(action==='cancelPoll'?'Retirar esta enquete da lista? Esta ação não pode ser desfeita.':'Encerrar a votação e manter o resultado visível?'))run(action,{id})}
+let votesWaiting=[],sendingVote=false,voteError='',voteTimer
+function pendingVotes(){return votesWaiting.length>0||sendingVote}
+function localPoll(v,id){
+ const actions=votesWaiting.filter(x=>x.id===id)
+ if(!actions.length||v.closed||v.cancelled)return v
+ const old=v.votes[u],choices=new Set(Array.isArray(old)?old:old===undefined?[]:[old])
+ const before=new Set(choices)
+ for(const item of actions){
+  if(!v.multi)choices.clear()
+  if(item.selected)choices.add(item.choice);else choices.delete(item.choice)
+ }
+ const votes={...v.votes}
+ if(choices.size)votes[u]=v.multi?Array.from(choices):Array.from(choices)[0]
+ else delete votes[u]
+ const counts=v.counts?.map((n,i)=>n+Number(choices.has(i))-Number(before.has(i)))??null
+ return {...v,votes,counts,total:(v.total??Object.keys(v.votes).length)+Number(!!choices.size)-Number(!!before.size)}
+}
+function voteHint(){
+ if(voteError)return '<div class=view role=alert>Voto sem confirmação. '+esc(voteError)+' '+button('Tentar novamente','pushVote()')+button('Consultar resultado','checkVotes()')+'</div>'
+ return pendingVotes()?'<small role=status>Sincronizando votos…</small>':''
+}
+function repaintVotes(){
+ if(p!==3||!el('cards8'))return
+ const focused=document.activeElement?.id
+ el('cards8').innerHTML=pollCards()
+ el('hint8').innerHTML=voteHint()
+ if(focused&&el(focused))el(focused).focus({preventScroll:true})
+}
+function pickVote(data){
+ note('')
+ const v=D.polls[data.id]
+ if(inFlight||!v||v.closed||v.cancelled||preview>=0)return
+ clearTimeout(voteTimer)
+ votesWaiting=votesWaiting.filter((x,i)=>(sendingVote&&i===0)||x.id!==data.id||(v.multi&&x.choice!==data.choice))
+ votesWaiting.push({...data,selected:v.multi?data.selected:true})
+ voteError=''
+ repaintVotes()
+ voteTimer=setTimeout(pushVote,220)
+}
+async function pushVote(){
+ if(sendingVote||!votesWaiting.length)return
+ sendingVote=true;voteError='';repaintVotes()
+ const entry=votesWaiting[0]
+ try{
+  const r=await(await fetch(API,{method:'POST',body:JSON.stringify({action:'vote',data:{...entry,client:8},token,Y}),signal:AbortSignal.timeout(45000)})).json()
+  if(r.error||!r.patch?.polls)throw Error(r.error||'Servidor indisponível.')
+  D.polls=r.patch.polls
+  votesWaiting.shift()
+ }catch(e){voteError=e.message}
+ finally{sendingVote=false;repaintVotes();if(voteError&&p!==3)note('Voto sem confirmação. Consulte Enquetes.');else if(!pendingVotes()&&p===3)note('')}
+ if(!voteError&&votesWaiting.length)pushVote()
+}
+function checkVotes(){
+ if(sendingVote||!confirm('Descartar as escolhas sem confirmação e consultar os votos registrados?'))return
+ votesWaiting=[];voteError='';repaintVotes();run()
+}
+window.addEventListener('beforeunload',e=>{if(pendingVotes()){e.preventDefault();e.returnValue=''}})
+function pollCards(){
+ return D.polls.map((source,id)=>{
+ const v=localPoll(source,id)
+ if(v.cancelled)return ''
+ const author=v.author??0,all=Object.values(v.votes),hidden=v.blind&&!v.closed,mine=v.votes[u]
+ const has=(vote,i)=>Array.isArray(vote)?vote.includes(i):vote===i
+ const total=v.total??all.length
+ const status=v.closed?'<strong class="status closed">Encerrada</strong>':'<strong class="status opened">Aberta</strong>'
+ const rule=v.multi?(v.closed?'Múltipla escolha':'Marque uma ou mais opções. Toque de novo para desmarcar.'):(v.closed?'Escolha única':'Escolha uma opção.')
+ return '<section><div class=row>'+status+'<small>'+esc(N[author])+' · '+people(total)+' · '+(v.secret?'Voto oculto':'Voto nominal')+(hidden?' · Placar ao encerrar':'')+'</small></div><h3>'+esc(v.q)+'</h3><p>'+rule+'</p>'+v.opts.map((x,i)=>{
+   const selected=has(mine,i)
+   const voters=Object.keys(v.votes).filter(k=>has(v.votes[k],i)).map(k=>N[k])
+   return '<button id="opt'+id+'-'+i+'" class="poll '+(selected?'on':'')+'" aria-pressed="'+selected+'" '+(v.closed?'disabled':'')+' onclick="run(\'vote\',{id:'+id+',choice:'+i+',selected:'+!selected+'})"><span>'+(selected?'✓ ':'')+esc(x)+(!v.secret&&!hidden&&voters.length?'<br><small>'+voters.join(', ')+'</small>':'')+'</span><b>'+(hidden?'':(v.counts?.[i]??all.filter(z=>has(z,i)).length))+'</b></button>'
+ }).join('')+(v.closed&&actor===0&&preview<0?button('Excluir enquete','removeClosed('+id+')','removePoll'):'')+(!v.closed&&author===u?button('Cancelar minha enquete',"finish("+id+",'cancelPoll')"):'')+(!v.closed&&u===0&&preview<0?button('Encerrar votação',"finish("+id+",'closePoll')"):'')+'</section>'
+ }).reverse().join('')||'<section>Ainda não há enquetes.</section>'
+}
+function polls(){
+ return '<h2>Enquetes</h2><section><details><summary>＋ Criar enquete</summary><label>Pergunta<input id=q maxlength=160 placeholder="Onde vamos comemorar?"></label><label>Uma opção por linha<textarea id=choices rows=4 placeholder="Sítio&#10;Restaurante"></textarea></label>'+button('Usar os 10 nomes','fillNames()')+'<label class=opt><input id=multi type=checkbox> Permitir mais de uma opção por pessoa</label><label class=opt><input id=secret type=checkbox checked> Voto oculto</label><small>Não exibe quem escolheu cada opção. O registro fica no Drive do administrador.</small><label class=opt><input id=blind type=checkbox> Ocultar placar até encerrar</label><small>Com o placar oculto, só o total de participantes aparece até o encerramento.</small><p></p>'+button('Publicar enquete','newPoll()','on')+'</details></section><div id=hint8>'+voteHint()+'</div><div id=cards8>'+pollCards()+'</div>'
+}
+
+async function run(action='read',data={}){
+if(action==='vote'){if(!dirty()&&!syncing&&!pendingPay())pickVote(data);return}
+if(pendingVotes()){note('Aguarde a confirmação dos votos em Enquetes.');return}
+if(!canLeave())return
+if(['poll','closePoll','cancelPoll','deletePoll'].includes(action))return fast(action,data)
+if(preview>=0&&action!=="read")return alert("Prévia somente leitura. Volte à Gestão para fazer alterações.")
+busy.hidden=false
+try{
+{let r=await(await fetch(API,{method:'POST',body:JSON.stringify({action,data,token,Y})})).json();if(r.error)throw Error(r.error);if(action==='send'){login(true);return}if(r.token)sessionStorage.token=token=r.token;actor=r.u;u=preview<0?actor:preview;if(action==="verify"||!D?.pay)who=u;D=r.D||{};if(r.D&&r.version!==8)throw Error('Atualize a implantação do Apps Script para a versão 8.');if(!r.D){app.innerHTML='<section><h2>Sua foto de perfil</h2>Escolha uma foto sua. Todos os integrantes poderão vê-la. <input type=file accept="image/*" onchange="photo(this.files[0])"></section>';return}}
+render()}catch(e){alert(e.message);if(!demo&&e.message.includes('Sessão'))logout()}finally{busy.hidden=true}}
+function logout(){if(pendingPay()||inFlight||syncing||dirty())return;sessionStorage.removeItem('token');location.reload()}
+function login(code=false){app.innerHTML='<article><br>Bem-vindo ao<h1>The Crias Club</h1></article><section><h2>Entrar</h2>'+(code?'Confira seu e-mail e a pasta de spam. O código vale por 10 minutos.<input autocomplete=one-time-code autocapitalize=none id=pin placeholder="Código de acesso">'+button('Confirmar',"run(\'verify\',{mail,code:pin.value.trim().toLowerCase()})")+button('Voltar','login()'):'<input type=email id=email placeholder="E-mail cadastrado">'+button('Receber código',"mail=email.value.trim().toLowerCase();run(\'send\',{mail})"))+'</section>';addTips()}
+async function photo(f){if(!f)return;try{let b=await createImageBitmap(f),c=document.createElement('canvas');c.width=c.height=144;let s=Math.min(b.width,b.height);c.getContext('2d').drawImage(b,(b.width-s)/2,(b.height-s)/2,s,s,0,0,144,144);await run('photo',{src:c.toDataURL('image/jpeg',.8)})}catch(e){alert('Não foi possível preparar a foto. Escolha uma imagem JPG ou PNG.')}}
+function paid(i,j){return !!D.pay[i+'-'+j]}
+function late(j){return today()>Y+'-'+pad(j+1)+'-15'}
+function home(total,gain){
+ const open=i=>M.map((_,j)=>j).filter(j=>!paid(i,j)),due=i=>open(i).filter(late)
+ const left=open(u).length,lateNames=N.map((n,i)=>due(i).length?'<div class="row line"><b>'+n+'</b><span>'+due(i).map(j=>M[j]).join(', ')+'</span><b>'+money(due(i).length*40)+'</b></div>':'').join('')
+ const state=(i,j)=>paid(i,j)?'ok':late(j)?'bad':'future'
+ const mark=(i,j)=>paid(i,j)?'✓':late(j)?'!':'–'
+ const pct=total?(gain/total).toLocaleString('pt-BR',{style:'percent',maximumFractionDigits:2}):''
+ return '<article><div class="finance"><div>Saldo do clube<h1>'+money(total+gain)+'</h1></div><div>Rendimento acumulado<strong>'+money(gain)+'</strong><small>'+(pct?pct+' sobre os aportes':'Sem aportes')+'</small></div></div></article>'+
+ '<section><h2>Meus meses</h2><div class=row><b>'+(12-left)+' de 12 pagos</b><span>'+(left?(left===1?'Falta 1 mês':'Faltam '+left+' meses')+' · '+money(left*40):'Ano quitado')+'</span></div><div class=months>'+M.map((x,j)=>'<div class="'+state(u,j)+'">'+x+' '+mark(u,j)+'</div>').join('')+'</div><small>✓ Pago　 ! Atrasado　 – A vencer</small></section>'+
+ '<section><h2>Pagamentos do grupo</h2><div class=scroll><table><thead><tr><th>Cria</th>'+M.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+N.map((n,i)=>'<tr class="'+(i===u?'you':'')+'"><th>'+(D.photos?.[i]?'<img src="'+D.photos[i]+'">':'')+n+'</th>'+M.map((x,j)=>'<td class="'+state(i,j)+'" aria-label="'+n+' '+x+' '+(paid(i,j)?'pago':late(j)?'atrasado':'a vencer')+'">'+mark(i,j)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><small class=swipe>Deslize para ver os outros meses →</small><h3>Em atraso</h3>'+(lateNames||'Ninguém em atraso.')+'</section>'
+}
+let queue={},saving=false,payError='',payTimer
+const pendingPay=()=>saving||Object.keys(queue).length>0
+function grid(){
+ return '<div class=scroll><table class=checks><thead><tr><th>Cria</th>'+M.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+N.map((n,i)=>'<tr><th>'+n+'</th>'+M.map((x,j)=>'<td><button aria-label="'+n+' '+x+'" id="b'+i+'-'+j+'" aria-pressed="'+paid(i,j)+'" onclick="flip('+i+','+j+')">'+(paid(i,j)?'✓':'+')+'</button></td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+function payInfo(){
+ const count=Object.values(D.pay).filter(Boolean).length
+ return count+' parcelas · '+money(count*40)
+}
+function flip(i,j){
+ if(actor!==0||preview>=0||p!==5||inFlight)return
+ const k=i+'-'+j,v=!D.pay[k]
+ D.pay[k]=v
+ const b=el('b'+k)
+ b.setAttribute('aria-pressed',String(v));b.textContent=v?'✓':'+'
+ el('payInfo').textContent=payInfo()
+ if(demo)return
+ queue[k]=v
+ if(payError)return
+ note('Salvando pagamentos…')
+ clearTimeout(payTimer);payTimer=setTimeout(sendPayments,480)
+}
+async function sendPayments(){
+ if(saving||!pendingPay())return
+ const changes={...queue}
+ queue={};saving=true;payError=''
+ clearTimeout(payTimer)
+ note('Salvando pagamentos…')
+ try{
+  const r=await(await fetch(API,{method:'POST',body:JSON.stringify({action:'batchPay',token,Y,data:{client:8,revision:D.revision||0,changes}}),signal:AbortSignal.timeout(60000)})).json()
+  if(r.error||!r.patch?.pay)throw Error(r.error||'Confira a implantação V6.')
+  D.revision=r.patch.revision
+  D.pay={...r.patch.pay,...queue}
+ }catch(e){queue={...changes,...queue};payError=e.message}
+ saving=false
+ if(payError){
+  note('Sem confirmação. '+payError)
+  el('notice').innerHTML+=' '+button('Tentar novamente','sendPayments()')+button('Recarregar dados','recoverPayments()')
+ }else if(pendingPay())sendPayments()
+ else note('Pagamentos salvos.')
+}
+function recoverPayments(){
+ if(confirm('Descartar alterações locais não confirmadas e consultar o servidor?')){queue={};payError='';location.reload()}
+}
+function render(){
+let count=Object.values(D.pay).filter(Boolean).length,total=count*40,gain=Object.values(D.gain).reduce((a,b)=>a+b,0),month='<select aria-label="Mês" onchange="m=+this.value;render()">'+options(M,m)+'</select>',missing=N.filter((_,i)=>!paid(i,m)),person='<select onchange="who=+this.value;render()">'+options(N,who)+'</select>',days=D.event?Math.ceil((Date.parse(D.event+'-03:00')-(demo?Date.parse(today()):Date.now()))/86400000):0
+year.innerHTML=actor!==0?'':'<select aria-label="Ano da carteira" onchange="if(pendingVotes()||!canLeave()){this.value=Y;note(`Aguarde a confirmação dos votos antes de mudar o ano.`);return}Y=+this.value;day=Y+\'-12-18\';run()">'+Array.from({length:Math.max(4,Y-2025)},(_,i)=>'<option '+(Y===2027+i?'selected':'')+'>'+(2027+i)+'</option>').join('')+'</select>'
+menu.innerHTML=[0,2,3,...(actor===0&&preview<0?[5]:[])].map(i=>button('<i>'+['⌂','','◷','☷','','⚙'][i]+'</i>'+['Início','','Agenda','Enquetes','','Gestão'][i],'if(canLeave()||(pendingPay()&&[0,5].includes('+i+'))){p='+i+';render();scrollTo(0,0)}',p===i?'on':'')).join('')
+let html='<div class="row tools"><span>'+N[u]+'</span></div>'
+if(p===0)html+=eventSummary()+home(total,gain)
+if(p===2)html+=agenda()
+if(p===3)html+=polls()
+if(p===5&&actor===0&&preview<0)html+='<section><h2>Registrar pagamentos</h2>Toque em + para dar baixa de R$ 40. Toque em ✓ para desfazer.<b id=payInfo>'+payInfo()+'</b>'+grid()+'</section><section><h2>Rendimento de '+M[m]+'</h2>'+month+' Informe o ganho do mês em reais. O valor substitui o anterior.<input id=amt type=number step=.01 value="'+(D.gain[m]||0)+'">'+button('Salvar rendimento',"run('gain',{m,amount:Number(amt.value)})")+'</section><section><h2>Amigo oculto</h2><label>Data em '+Y+'<input type=date id=eventDate required min="'+Y+'-01-01" max="'+Y+'-12-31" value="'+D.event.slice(0,10)+'"></label><label>Hora de Brasília<input type=time required step=60 id=eventTime value="'+D.event.slice(11,16)+'"></label>'+button(D.event?'Alterar data':'Definir data','dateSave()','on')+(D.event?button('Remover data','clearEvent()','removePoll'):'')+eventSummary()+'</section>'
+app.innerHTML=html;addTips();if(preview>=0)app.querySelectorAll('section input[type=file],section textarea,#q').forEach(el=>el.disabled=true)}
+demo||token?run():login()
+</script></html>
