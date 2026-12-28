@@ -288,7 +288,7 @@ function login(code=false,delay=60){
  clearInterval(waitTimer)
  app.innerHTML='<section class="sign"><h2>'+(code?'Olá, '+N[chosen]:'Quem é você?')+'</h2>'+(code?
  '<p>Enviamos um código para <b>'+esc(hints[chosen])+'</b>. Ele vale por 10 minutos.</p><form onsubmit="event.preventDefault();submitPin()"><label>Código de acesso<input id="pin" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" placeholder="8 caracteres" required></label><button class="on wide">Entrar</button></form><small>Não chegou? Confira a pasta de spam.</small><div class=row><button onclick="login()">Trocar nome</button><button id=resend onclick="sendPin()">Reenviar</button></div>':
- '<form onsubmit="event.preventDefault();sendPin()"><label>Seu nome<select class=wide id=member onchange="selectMember(this.value)" required><option value="">Selecione seu nome</option>'+options(N.map((name,i)=>name+' — '+hints[i]),chosen)+'</select></label><p id=destination></p><button class="wide on" id=requestPin disabled>Receber código</button></form>')+'<div role=alert id=warning></div></section>'
+ '<form onsubmit="event.preventDefault();sendPin()"><label>Seu nome<select class=wide id=member onchange="selectMember(this.value)" required><option value="">Selecione seu nome</option>'+options(N,chosen)+'</select></label><p id=destination></p><button class="wide on" id=requestPin disabled>Receber código</button></form>')+'<div role=alert id=warning></div></section>'
  if(!code){selectMember(chosen<0?'':chosen);return}
  el('pin').focus()
  const until=Date.now()+delay*1000
