@@ -24,7 +24,28 @@ button.removePoll{margin-top:12px;border:1px solid #a14a50;background:#3c1e23;co
 <header><span><b class="seal" aria-label="GGVR"><span>GG</span><span>VR</span></b> The Crias Club</span><div id=year></div></header><nav id=menu></nav><div role=status id=notice hidden></div><main id=app></main><div id=busy hidden>Atualizando…</div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbx_3paYoZnKEAKueW9YCxqozfEr_DWOd2SjpR0EbE6hiwKvbxepfitoTuXOtH8WY8m2/exec',demo=!API,N='Bruno Tonin João Danilo Gustavo Duarte Matheus Pedrin Pedro Wayster'.split(' '),M='Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez'.split(' '),money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pad=n=>String(n).padStart(2,'0'),today=()=>demo?'2027-04-18':new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}),date=s=>s.slice(0,10).split('-').reverse().join('/')+' '+s.slice(11),options=(a,v)=>a.map((x,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+esc(x)+'</option>').join(''),button=(s,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+s+'</button>'
-let Y=Math.max(2027,+today().slice(0,4)),m=+today().slice(0,4)<2027?0:+today().slice(5,7)-1,u=0,p=0,who=0,day=Y+'-12-18',token=sessionStorage.token||'',D={},mail=''
+const authKey='ggvr.club.session.88'
+function getAccess(){
+ try{return localStorage.getItem(authKey)||sessionStorage.getItem(authKey)||''}catch{return ''}
+}
+function clearAccess(){
+ try{if(localStorage.getItem(authKey)===token)localStorage.removeItem(authKey)}catch{}
+ try{sessionStorage.removeItem(authKey);sessionStorage.removeItem('token')}catch{}
+ token=''
+}
+function saveAccess(r){
+ token=r.token
+ try{
+  sessionStorage.removeItem(authKey)
+  if(r.remember)localStorage.setItem(authKey,token)
+  else {localStorage.removeItem(authKey);sessionStorage.setItem(authKey,token)}
+ }catch{alert('O navegador bloqueou o armazenamento. O acesso funcionará apenas nesta página.')}
+}
+let expiry=0
+window.addEventListener('storage',e=>{if(e.key===authKey&&e.oldValue===token&&e.newValue!==token)location.reload()})
+window.addEventListener('pageshow',e=>{if(e.persisted&&token&&getAccess()!==token)location.reload()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&expiry&&Date.now()>=expiry)logout()})
+let Y=Math.max(2027,+today().slice(0,4)),m=+today().slice(0,4)<2027?0:+today().slice(5,7)-1,u=0,p=0,who=0,day=Y+'-12-18',token=getAccess(),D={},mail=''
 function blank(){return {pay:{},gain:{},slots:{},polls:[],event:''}}
 let actor=0,preview=-1
 const months='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ')
@@ -122,7 +143,7 @@ async function syncChoices(){
  }else if(dirty())syncChoices()
  else{note('Horários atualizados.');repaintAgenda()}
 }
-function reloadChoices(){if(confirm('Recarregar a agenda do servidor? Alterações sem confirmação podem ser perdidas.')){edits={};failed='';if(token)sessionStorage.removeItem('token');location.reload()}}
+function reloadChoices(){if(confirm('Recarregar a agenda do servidor? Alterações sem confirmação podem ser perdidas.')){edits={};failed='';logout()}}
 function eventSummary(){
  if(!D.event)return '<p><small>Amigo oculto · Data a definir</small></p>'
  const delta=Math.round((Date.parse(D.event.slice(0,10))-Date.parse(today()))/86400000)
@@ -264,9 +285,19 @@ if(['poll','closePoll','cancelPoll','deletePoll'].includes(action))return fast(a
 if(preview>=0&&action!=="read")return alert("Prévia somente leitura. Volte à Gestão para fazer alterações.")
 busy.hidden=false
 try{
-{let r=await(await fetch(API,{method:'POST',body:JSON.stringify({action,data,token,Y})})).json();if(r.error)throw Error(r.error);if(action==='send'){if(!r.delay)throw Error('Atualize a implantação do Apps Script para a versão 8.4.');login(true,r.delay);return}if(action==='verify')clearInterval(waitTimer);if(r.token)sessionStorage.token=token=r.token;actor=r.u;u=preview<0?actor:preview;if(action==="verify"||!D?.pay)who=u;D=r.D||{};if(r.D&&r.version!==8)throw Error('Atualize a implantação do Apps Script para a versão 8.');if(!r.D){app.innerHTML='<section><h2>Sua foto de perfil</h2>Escolha uma foto sua. Todos os integrantes poderão vê-la. <input type=file accept="image/*" onchange="photo(this.files[0])"></section>';return}}
-render()}catch(e){if(el('warning'))el('warning').textContent=e.message;else alert(e.message);if(!demo&&e.message.includes('Sessão'))logout()}finally{busy.hidden=true}}
-function logout(){if(pendingPay()||inFlight||syncing||dirty())return;sessionStorage.removeItem('token');location.reload()}
+{let r=await(await fetch(API,{method:'POST',body:JSON.stringify({action,data,token,Y})})).json();if(r.error)throw Error(r.error);if(action==='send'){if(!r.delay)throw Error('Atualize a implantação do Apps Script para a versão 8.4.');login(true,r.delay);return}if(action==='verify')clearInterval(waitTimer);if(r.token)saveAccess(r);if(r.expires)expiry=r.expires;actor=r.u;u=preview<0?actor:preview;if(action==="verify"||!D?.pay)who=u;D=r.D||{};if(r.D&&r.version!==8)throw Error('Atualize a implantação do Apps Script para a versão 8.');if(!r.D){app.innerHTML='<section><h2>Sua foto de perfil</h2>Escolha uma foto sua. Todos os integrantes poderão vê-la. <input type=file accept="image/*" onchange="photo(this.files[0])"></section>';return}}
+render()}catch(e){if(el('warning'))el('warning').textContent=e.message;else alert(e.message);if(!demo&&e.message.includes('Sessão'))logout();else if(action==='read'&&!D.pay)app.innerHTML=button('Tentar novamente','run()')}finally{busy.hidden=true}}
+function logout(){clearAccess();location.reload()}
+async function forgetDevice(all){
+ if(!canLeave()||pendingVotes())return alert('Aguarde as alterações serem salvas.')
+ if(!confirm(all?'Encerrar o acesso da sua conta em todos os aparelhos?':'Pedir um novo código na próxima entrada neste aparelho?'))return
+ busy.hidden=false
+ try{
+ const r=await(await fetch(API,{method:'POST',body:JSON.stringify({action:all?'forgetAll':'forget',token,data:{},Y}),signal:AbortSignal.timeout(30000)})).json()
+ if(r.forgotten||r.error?.includes('Sessão'))logout()
+ else throw Error('Não foi possível confirmar. Confira a versão do servidor.')
+ }catch(e){alert('O encerramento não foi confirmado. Tente novamente.')}finally{busy.hidden=true}
+}
 const hints=["bruno.candido1422@gmail.com", "af7192263@gmail.com", "jvlima1708@gmail.com", "daniloareiasalves@gmail.com", "gustavomilton11@gmail.com", "gabrieldg.51@gmail.com", "matheusaquino2002@hotmail.com", "pedro.979899@gmail.com", "plima1708@gmail.com", "waysterbotelho@outlook.com"]
 let chosen=-1,waitTimer
 function selectMember(value){
@@ -281,13 +312,13 @@ function sendPin(){
 function submitPin(){
  if(!busy.hidden||chosen<0)return
  const code=el('pin').value.trim().toLowerCase()
- if(!/^[a-f0-9]{8}$/.test(code)){el('warning').textContent='Digite os 8 caracteres do código recebido.';return}
- run('verify',{member:chosen,code})
+ if(!/^[a-hj-np-z2-9]{4}$/.test(code)){el('warning').textContent='Digite os 4 caracteres do código recebido.';return}
+ run('verify',{member:chosen,code,remember:el('remember').checked})
 }
 function login(code=false,delay=60){
  clearInterval(waitTimer)
  app.innerHTML='<section class="sign"><h2>'+(code?'Olá, '+N[chosen]:'Quem é você?')+'</h2>'+(code?
- '<p>Enviamos um código para <b>'+esc(hints[chosen])+'</b>. Ele vale por 10 minutos.</p><form onsubmit="event.preventDefault();submitPin()"><label>Código de acesso<input id="pin" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" placeholder="8 caracteres" required></label><button class="on wide">Entrar</button></form><small>Não chegou? Confira a pasta de spam.</small><div class=row><button onclick="login()">Trocar nome</button><button id=resend onclick="sendPin()">Reenviar</button></div>':
+ '<p>Enviamos um código para <b>'+esc(hints[chosen])+'</b>. Ele vale por 10 minutos.</p><form onsubmit="event.preventDefault();submitPin()"><label>Código de acesso<input id="pin" maxlength="4" style="text-transform:uppercase" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="4 caracteres" required></label><label class="opt"><input id="remember" type="checkbox"> Lembrar neste aparelho por 30 dias</label><small>Marque apenas em um aparelho pessoal.</small><button class="on wide">Entrar</button></form><small>Não chegou? Confira a pasta de spam.</small><div class=row><button onclick="login()">Trocar nome</button><button id=resend onclick="sendPin()">Reenviar</button></div>':
  '<form onsubmit="event.preventDefault();sendPin()"><label>Seu nome<select class=wide id=member onchange="selectMember(this.value)" required><option value="">Selecione seu nome</option>'+options(N,chosen)+'</select></label><p id=destination></p><button class="wide on" id=requestPin disabled>Receber código</button></form>')+'<div role=alert id=warning></div></section>'
  if(!code){selectMember(chosen<0?'':chosen);return}
  el('pin').focus()
@@ -378,7 +409,7 @@ function render(){
 let count=Object.values(D.pay).filter(Boolean).length,total=count*40,gain=Object.values(D.gain).reduce((a,b)=>a+b,0),month='<select aria-label="Mês" onchange="m=+this.value;render()">'+options(M,m)+'</select>',missing=N.filter((_,i)=>!paid(i,m)),person='<select onchange="who=+this.value;render()">'+options(N,who)+'</select>',days=D.event?Math.ceil((Date.parse(D.event+'-03:00')-(demo?Date.parse(today()):Date.now()))/86400000):0
 year.innerHTML=actor!==0?'':'<select aria-label="Ano da carteira" onchange="if(pendingVotes()||!canLeave()){this.value=Y;note(`Aguarde a confirmação dos votos antes de mudar o ano.`);return}Y=+this.value;day=Y+\'-12-18\';run()">'+Array.from({length:Math.max(4,Y-2025)},(_,i)=>'<option '+(Y===2027+i?'selected':'')+'>'+(2027+i)+'</option>').join('')+'</select>'
 menu.innerHTML=[0,2,3,...(actor===0&&preview<0?[5]:[])].map(i=>button('<i>'+['⌂','','◷','☷','','⚙'][i]+'</i>'+['Início','','Agenda','Enquetes','','Gestão'][i],'if(canLeave()||(pendingPay()&&[0,5].includes('+i+'))){p='+i+';render();scrollTo(0,0)}',p===i?'on':'')).join('')
-let html='<details class="profile"><summary>'+N[u]+' · Meu perfil</summary>'+(D.photos?.[u]?'<img alt="Minha foto" src="'+D.photos[u]+'">':'')+esc(D.myEmail||'')+'</details>'
+let html='<details class="profile"><summary>'+N[u]+' · Meu perfil</summary>'+(D.photos?.[u]?'<img alt="Minha foto" src="'+D.photos[u]+'">':'')+esc(D.myEmail||'')+'<p>'+(expiry?'Acesso válido até '+new Date(expiry).toLocaleString('pt-BR'):'')+'</p>'+button('Esquecer este aparelho','forgetDevice(false)')+button('Desconectar todos','forgetDevice(true)')+'</details>'
 if(p===0)html+=eventSummary()+home(total,gain)+pixBlock()
 if(p===2)html+=agenda()
 if(p===3)html+=polls()
