@@ -21,6 +21,11 @@ button.removePoll{margin-top:12px;border:1px solid #a14a50;background:#3c1e23;co
 .pixPanel{border-color:#655233;background:linear-gradient(125deg,#242018,#151515 70%)}.pixPanel h2{margin:0}.pixOwner,.pixField{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 0;flex-wrap:wrap}.pixField{border-top:1px solid #484034}.pixField>div{flex:1;min-width:125px;overflow-wrap:anywhere}.pixField button{min-width:88px}.pixField small,.pixOwner small{display:inline-block;margin-bottom:4px}#pixFeedback{color:#acffd0;font-size:13px}@media(max-width:480px){.pixField{font-size:14px}.pixPanel .row{align-items:flex-start;flex-direction:column}.pixOwner{gap:10px}}
 .sign{max-width:445px!important;margin:9vh auto!important;padding:clamp(20px,5vw,36px);background:linear-gradient(145deg,#26221b,#151515 75%);border:1px solid #6c5835}.sign h2{font:34px Georgia;color:#f1d296;margin-bottom:25px}.wide{width:100%;min-height:50px;font-size:16px;margin:8px 0}.sign small{display:block;margin:15px 0}.sign input{font-size:19px;letter-spacing:2px;padding:15px}#warning{color:#ffc1b5;margin-top:12px}#warning:empty{display:none}#destination{color:#ebd5ac;overflow-wrap:anywhere}.profile{margin:10px 0;overflow-wrap:anywhere}.profile summary{font-size:15px}nav:empty{display:none}
 #member{font-size:14px;text-overflow:ellipsis}.sign{overflow-wrap:anywhere}.waPanel{border-color:#705c37}.waFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.waFields select{display:block;width:100%;margin-top:5px}.waPanel small{display:block;line-height:1.5;margin-bottom:10px}#waText{font:13px/1.55 monospace;white-space:pre;overflow:auto;color:#f4f2ea;background:#101113}#waStatus{color:#efcf91;font-size:14px}@media(max-width:390px){.waFields{grid-template-columns:1fr}}
+.goal9{border-top:1px solid #645438;margin-top:16px;padding-top:16px}.goal9 strong,.head9{color:#edce8d}.goal9 progress{width:100%;display:block;height:10px;margin:10px 0;accent-color:#e7c073;border:none;border-radius:8px;overflow:hidden}.goal9 progress::-webkit-progress-bar{background:#39362f}.goal9 progress::-webkit-progress-value{background:linear-gradient(90deg,#ba914e,#ffe0a1)}
+#edit9{color:#faf6eb;background:#19191a;border:1px solid #786037;border-radius:20px;width:min(400px,94vw);padding:22px}#edit9::backdrop{background:#000b}#edit9 details{margin:15px 0}#edit9 input[type=datetime-local],#month9{display:block;width:100%;min-width:0;margin:10px 0 16px;color-scheme:dark}.quick9,.extra9 label{display:flex;align-items:center;gap:8px;margin:12px 0}.extra9{display:grid;grid-template-columns:repeat(3,1fr)}.quick9 input,.extra9 input{width:19px;height:19px;margin:0;accent-color:#ecc880;flex-shrink:0}
+.entry9{display:grid;align-items:center;grid-template-columns:8% 24% 38% 30%;padding:13px 0;border-bottom:1px solid #8884;font-size:clamp(12px,3.3vw,16px);font-variant-numeric:tabular-nums}.entry9 span:last-child{text-align:right}.green9{color:#88e0b7}.red9{color:#ff9999}#replaceAvatar[hidden],#remove9[hidden]{display:none!important}
+@media print{@page{margin:16mm}body>*:not(#app),#app>*:not(#monthly9),#monthly9>button,#monthly9>label{display:none!important}html,body,#app,#monthly9{display:block!important;padding:0!important;margin:0!important;width:auto!important;max-width:none!important;border:none!important}*{background:white!important;color:#161616!important;box-shadow:none!important}.entry9{font-size:12pt;break-inside:avoid}}
+.rank9{border-top:1px solid #7775;padding-top:15px;margin-top:10px}.rank9 summary{color:#edce8d;font-weight:600}.rankrow9{display:grid;grid-template-columns:9% 25% 20% 25% 21%;align-items:center;border-bottom:1px solid #8884;padding:10px 0;font-size:clamp(12px,3.2vw,16px)}.rankrow9 span:nth-child(n+3){text-align:center}@media print{.rank9{display:none!important}}
 </style>
 <header><span><b class="seal" aria-label="GGVR"><span>GG</span><span>VR</span></b> The Crias Club</span><div id=year></div></header><nav id=menu></nav><div role=status id=notice hidden></div><main id=app></main><div id=busy hidden>Atualizando…</div>
 <script>
@@ -333,7 +338,7 @@ function login(code=false,delay=60){
  }
  waitTimer=setInterval(refresh,1000);refresh()
 }
-async function photo(f){if(!f)return;try{let b=await createImageBitmap(f),c=document.createElement('canvas');c.width=c.height=144;let s=Math.min(b.width,b.height);c.getContext('2d').drawImage(b,(b.width-s)/2,(b.height-s)/2,s,s,0,0,144,144);await run('photo',{src:c.toDataURL('image/jpeg',.8)})}catch(e){alert('Não foi possível preparar a foto. Escolha uma imagem JPG ou PNG.')}}
+async function photo(f){if(!f)return;if(D.pay&&!D.supportsTimes)return alert('Atualize o Apps Script para a versão 9.');try{let b=await createImageBitmap(f),c=document.createElement('canvas');c.width=c.height=144;let s=Math.min(b.width,b.height);c.getContext('2d').drawImage(b,(b.width-s)/2,(b.height-s)/2,s,s,0,0,144,144);await run('photo',{src:c.toDataURL('image/jpeg',.8)})}catch(e){alert('Não foi possível preparar a foto. Escolha uma imagem JPG ou PNG.')}}
 function paid(i,j){return !!D.pay[i+'-'+j]}
 function late(j){return today()>Y+'-'+pad(j+1)+'-15'}
 function pixBlock(){
@@ -358,7 +363,7 @@ function home(total,gain){
  const state=(i,j)=>paid(i,j)?'ok':late(j)?'bad':'future'
  const mark=(i,j)=>paid(i,j)?'✓':late(j)?'!':'–'
  const pct=total?(gain/total).toLocaleString('pt-BR',{style:'percent',maximumFractionDigits:2}):''
- return '<article><div class="finance"><div>Saldo do clube<h1>'+money(total+gain)+'</h1></div><div>Rendimento acumulado<strong>'+money(gain)+'</strong><small>'+(pct?pct+' sobre os aportes':'Sem aportes')+'</small></div></div></article>'+
+ return '<article><div class="finance"><div>Saldo do clube<h1>'+money(total+gain)+'</h1></div><div>Rendimento acumulado<strong>'+money(gain)+'</strong><small>'+(pct?pct+' sobre os aportes':'Sem aportes')+'</small></div></div>'+goalBar(total)+'</article>'+
  '<section><h2>Meus meses</h2><div class=row><b>'+(12-left)+' de 12 pagos</b><span>'+(left?(left===1?'Falta 1 mês':'Faltam '+left+' meses')+' · '+money(left*40):'Ano quitado')+'</span></div><div class=months>'+M.map((x,j)=>'<div class="'+state(u,j)+'">'+x+' '+mark(u,j)+'</div>').join('')+'</div><small>✓ Pago　 ! Atrasado　 – A vencer</small></section>'+
  '<section><h2>Pagamentos do grupo</h2><div class=scroll><table><thead><tr><th>Cria</th>'+M.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+N.map((n,i)=>'<tr class="'+(i===u?'you':'')+'"><th>'+(D.photos?.[i]?'<img src="'+D.photos[i]+'">':'')+n+'</th>'+M.map((x,j)=>'<td class="'+state(i,j)+'" aria-label="'+n+' '+x+' '+(paid(i,j)?'pago':late(j)?'atrasado':'a vencer')+'">'+mark(i,j)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><small class=swipe>Deslize para ver os outros meses →</small><h3>Em atraso</h3>'+(lateNames||'Ninguém em atraso.')+'</section>'
 }
@@ -427,6 +432,77 @@ async function copyReport(){
  }
 }
 
+const nowBR=()=>new Date(Date.now()-10800000).toISOString().slice(0,16)
+function goalBar(total){
+ const goal=N.length*480
+ return `<div class="goal9"><div class=row><b>Meta de aportes · ${Y}</b><strong>${(total*100/goal).toFixed(2).replace('.',',')}%</strong></div><progress value="${total}" max="${goal}" aria-label="Meta anual"></progress><small>${money(total)} de ${money(goal)} · sem rendimentos</small></div>`
+}
+function payTools(){
+ return `<p>Toque em + para informar quando o Pix caiu. Toque em ✓ para corrigir o horário ou desfazer a baixa.</p>
+ <label class=quick9><input type=checkbox id=quick9> Baixa rápida com a hora atual de Brasília</label>
+ <dialog id=edit9><form id=form9><small>GGVR · ${Y}</small><h2 id=who9></h2>
+ <label>Data e hora do Pix · Brasília<input required type=datetime-local id=stamp9 step=60></label>
+ <div id=more9></div><button class="on wide" type=submit>Confirmar</button>
+ <button type=button id=remove9 class=removePoll>Desfazer baixa</button>
+ <button type=button onclick="this.closest('dialog').close()">Cancelar</button></form></dialog>`
+}
+function flip(i, j){
+ if(actor!==0||preview>=0||p!==5||inFlight)return
+ if(!D.supportsTimes)return alert('Atualize o Apps Script para a versão 9 antes de registrar pagamentos.')
+ const paidNow=paid(i,j),now=nowBR(),dlg=el('edit9'),stamp=el('stamp9')
+ if(!paidNow&&el('quick9').checked)return applyPay(i,j,true,now)
+ el('who9').textContent=N[i]+' · '+months[j]
+ stamp.value=paidNow?D.paidAt?.[i+'-'+j]||'':now
+ stamp.max=now
+ stamp.oninput=()=>stamp.max=nowBR()
+ el('remove9').hidden=!paidNow
+ el('remove9').onclick=()=>{if(confirm('Desfazer a baixa de '+N[i]+' em '+months[j]+'?')){dlg.close();applyPay(i,j,false)}}
+ el('more9').innerHTML=paidNow?'':`<details><summary>Incluir outros meses no mesmo Pix</summary><div class=extra9>${M.map((n,h)=>h===j||paid(i,h)?'':`<label><input type=checkbox value="${h}"> ${n}</label>`).join('')}</div></details>`
+ const selected=()=>[j,...Array.from(dlg.querySelectorAll('input:checked'),b=>+b.value)]
+ const update=()=>dlg.querySelector('[type=submit]').textContent='Confirmar · '+money(selected().length*40)
+ el('more9').onchange=update;update()
+ el('form9').onsubmit=e=>{
+  e.preventDefault()
+  if(stamp.value>nowBR())return alert('Confira a data e a hora do Pix.')
+  dlg.close()
+  selected().forEach(h=>applyPay(i,h,true,stamp.value))
+ }
+ dlg.showModal()
+}
+let statementMonth=-1,statementYear=0
+function ledger(j){
+ const due=Y+'-'+pad(j+1)+'-15'
+ return N.map((name,i)=>{
+  const ok=paid(i,j),time=ok?D.paidAt?.[i+'-'+j]||'':''
+  const delay=time?Math.max(0,(Date.parse(time.slice(0,10))-Date.parse(due))/86400000):0
+  return {name,i,ok,time,delay,over:!ok&&late(j)}
+ }).sort((a,b)=>Number(b.ok)-Number(a.ok)||(a.time||'z').localeCompare(b.time||'z')||a.i-b.i)
+}
+function monthlyPanel(){
+ if(statementYear!==Y){statementYear=Y;statementMonth=Y>+today().slice(0,4)?0:Y<+today().slice(0,4)?11:+today().slice(5,7)-1}
+ return `<section id=monthly9><h2>Relatório mensal</h2><label>Competência<select id=month9 onchange="statementMonth=+this.value;document.getElementById('sheet9').innerHTML=sheet9Html()">${options(months,statementMonth)}</select></label><div id=sheet9>${sheet9Html()}</div>${pendingPay()?'<small>Aguarde a confirmação para imprimir.</small>':'<button class="wide on" onclick="window.print()">Imprimir ou salvar em PDF</button>'}${annualRank()}</section>`
+}
+function sheet9Html(){
+ const rows=ledger(statementMonth),count=rows.filter(x=>x.ok).length
+ const body=rows.map(x=>{
+ const pos=x.time?rows.findIndex(r=>r.time===x.time)+1+'º':'—'
+ const status=x.time?x.delay?'Pago · +'+x.delay+(x.delay===1?' dia':' dias'):'No prazo':x.ok?'Pago':x.over?'Atrasado':'A vencer'
+ return `<div class="entry9"><span>${pos}</span><b>${x.name}</b><span>${x.time?date(x.time):x.ok?'Sem horário':'—'}</span><span class="${x.delay||x.over?'red9':x.ok?'green9':''}">${status}</span></div>`
+ }).join('')
+ return `<h3>GGVR · ${months[statementMonth]} de ${Y}</h3><p>${count} de 10 pagos · ${money(count*40)} de ${money(400)}</p><div class="entry9 head9"><span>#</span><span>Cria</span><span>Pix · Brasília</span><span>Situação</span></div>${body}<p><small>R$ 40 por mês. Ordem do Pix, incluindo antecipações. Horários iguais empatam. Pagamentos sem horário entram no total e ficam fora do ranking. O atraso começa no dia 16.</small></p>`
+}
+function annualRank(){
+ const past=M.map((_,j)=>j).filter(late)
+ if(!past.length)return '<details class=rank9><summary>Ranking de pontualidade · '+Y+'</summary><p>O ranking começa no dia 16, depois do primeiro vencimento.</p></details>'
+ const stats=N.map(name=>({name,on:0,late:0,open:0,unknown:0}))
+ for(const j of past)for(const x of ledger(j))stats[x.i][!x.ok?'open':!x.time?'unknown':x.delay?'late':'on']++
+ const sorted=stats.filter(x=>!x.unknown).sort((a,b)=>b.on-a.on||a.open-b.open)
+ return `<details class=rank9><summary>Ranking de pontualidade · ${Y}</summary><p>Até ${months[past.at(-1)]}. Vale um ponto por mês pago até dia 15. Em empate, fica na frente quem tem menos parcelas em aberto. Só entram meses com prazo encerrado.</p>
+ <div class="rankrow9 head9"><span>#</span><span>Cria</span><span>No prazo</span><span>Pago após dia 15</span><span>Em aberto</span></div>
+ ${sorted.map(x=>`<div class=rankrow9><span>${sorted.findIndex(v=>v.on===x.on&&v.open===x.open)+1}º</span><b>${x.name}</b><span>${x.on}</span><span>${x.late}</span><span>${x.open}</span></div>`).join('')}
+ ${stats.some(x=>x.unknown)?'<p>Fora do ranking até completar os horários de pagamento de '+stats.filter(x=>x.unknown).map(x=>x.name).join(', ')+'.</p>':''}</details>`
+}
+
 function grid(){
  return '<div class=scroll><table class=checks><thead><tr><th>Cria</th>'+M.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+N.map((n,i)=>'<tr><th>'+n+'</th>'+M.map((x,j)=>'<td><button aria-label="'+n+' '+x+'" id="b'+i+'-'+j+'" aria-pressed="'+paid(i,j)+'" onclick="flip('+i+','+j+')">'+(paid(i,j)?'✓':'+')+'</button></td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
@@ -434,9 +510,9 @@ function payInfo(){
  const count=Object.values(D.pay).filter(Boolean).length
  return count+' parcelas · '+money(count*40)
 }
-function flip(i,j){
+function applyPay(i,j,v,t){
  if(actor!==0||preview>=0||p!==5||inFlight)return
- const k=i+'-'+j,v=!D.pay[k]
+ const k=i+'-'+j;D.paidAt??={};if(v)D.paidAt[k]=t;else delete D.paidAt[k]
  D.pay[k]=v
  const b=el('b'+k)
  b.setAttribute('aria-pressed',String(v));b.textContent=v?'✓':'+'
@@ -449,17 +525,20 @@ function flip(i,j){
 }
 async function sendPayments(){
  if(saving||!pendingPay())return
- const changes={...queue}
+ const changes={...queue},times=Object.fromEntries(Object.keys(queue).map(k=>[k,D.paidAt?.[k]||null]))
  queue={};saving=true;payError=''
  clearTimeout(payTimer)
  note('Salvando pagamentos…')
  try{
-  const r=await(await fetch(API,{method:'POST',body:JSON.stringify({action:'batchPay',token,Y,data:{client:8,revision:D.revision||0,changes}}),signal:AbortSignal.timeout(60000)})).json()
+  const r=await(await fetch(API,{method:'POST',body:JSON.stringify({action:'batchPay',token,Y,data:{client:9,times,revision:D.revision||0,changes}}),signal:AbortSignal.timeout(60000)})).json()
   if(r.error||!r.patch?.pay)throw Error(r.error||'Confira a implantação V6.')
   D.revision=r.patch.revision
   D.pay={...r.patch.pay,...queue}
+  const merged={...r.patch.paidAt}
+  for(const k in queue){if(queue[k])merged[k]=D.paidAt[k];else delete merged[k]}
+  D.paidAt=merged
  }catch(e){queue={...changes,...queue};payError=e.message}
- saving=false;refreshReport()
+ saving=false;refreshReport();if(p===0)render()
  if(payError){
   note('Sem confirmação. '+payError)
   el('notice').innerHTML+=' '+button('Tentar novamente','sendPayments()')+button('Recarregar dados','recoverPayments()')
@@ -473,11 +552,11 @@ function render(){
 let count=Object.values(D.pay).filter(Boolean).length,total=count*40,gain=Object.values(D.gain).reduce((a,b)=>a+b,0),month='<select aria-label="Mês" onchange="m=+this.value;render()">'+options(M,m)+'</select>',missing=N.filter((_,i)=>!paid(i,m)),person='<select onchange="who=+this.value;render()">'+options(N,who)+'</select>',days=D.event?Math.ceil((Date.parse(D.event+'-03:00')-(demo?Date.parse(today()):Date.now()))/86400000):0
 year.innerHTML=actor!==0?'':'<select aria-label="Ano da carteira" onchange="if(pendingVotes()||!canLeave()){this.value=Y;note(`Aguarde a confirmação dos votos antes de mudar o ano.`);return}Y=+this.value;day=Y+\'-12-18\';run()">'+Array.from({length:Math.max(4,Y-2025)},(_,i)=>'<option '+(Y===2027+i?'selected':'')+'>'+(2027+i)+'</option>').join('')+'</select>'
 menu.innerHTML=[0,2,3,...(actor===0&&preview<0?[5]:[])].map(i=>button('<i>'+['⌂','','◷','☷','','⚙'][i]+'</i>'+['Início','','Agenda','Enquetes','','Gestão'][i],'if(canLeave()||(pendingPay()&&[0,5].includes('+i+'))){p='+i+';render();scrollTo(0,0)}',p===i?'on':'')).join('')
-let html='<details class="profile"><summary>'+N[u]+' · Meu perfil</summary>'+(D.photos?.[u]?'<img alt="Minha foto" src="'+D.photos[u]+'">':'')+esc(D.myEmail||'')+'<p>'+(expiry?'Acesso válido até '+new Date(expiry).toLocaleString('pt-BR'):'')+'</p>'+button('Esquecer este aparelho','forgetDevice(false)')+button('Desconectar todos','forgetDevice(true)')+'</details>'
-if(p===0)html+=eventSummary()+home(total,gain)+pixBlock()
+let html='<details class="profile"><summary>'+N[u]+' · Meu perfil</summary>'+(D.photos?.[u]?'<img alt="Minha foto" src="'+D.photos[u]+'">':'')+esc(D.myEmail||'')+'<p>'+(expiry?'Acesso válido até '+new Date(expiry).toLocaleString('pt-BR'):'')+'</p>'+(preview<0?'<button onclick="document.getElementById(&quot;replaceAvatar&quot;).click()">Alterar foto</button><input hidden id=replaceAvatar type=file accept="image/*" onchange="photo(this.files[0]);this.value=String()">':'')+button('Esquecer este aparelho','forgetDevice(false)')+button('Desconectar todos','forgetDevice(true)')+'</details>'
+if(p===0)html+=eventSummary()+home(total,gain)+monthlyPanel()+pixBlock()
 if(p===2)html+=agenda()
 if(p===3)html+=polls()
-if(p===5&&actor===0&&preview<0)html+='<section><h2>Registrar pagamentos</h2>Toque em + para dar baixa de R$ 40. Toque em ✓ para desfazer.<b id=payInfo>'+payInfo()+'</b>'+grid()+'</section>'+reportPanel()+'<section><h2>Rendimento de '+M[m]+'</h2>'+month+' Informe o ganho do mês em reais. O valor substitui o anterior.<input id=amt type=number step=.01 value="'+(D.gain[m]||0)+'">'+button('Salvar rendimento',"run('gain',{m,amount:Number(amt.value)})")+'</section><section><h2>Amigo oculto</h2><label>Data em '+Y+'<input type=date id=eventDate required min="'+Y+'-01-01" max="'+Y+'-12-31" value="'+D.event.slice(0,10)+'"></label><label>Hora de Brasília<input type=time required step=60 id=eventTime value="'+D.event.slice(11,16)+'"></label>'+button(D.event?'Alterar data':'Definir data','dateSave()','on')+(D.event?button('Remover data','clearEvent()','removePoll'):'')+eventSummary()+'</section>'
+if(p===5&&actor===0&&preview<0)html+='<section><h2>Registrar pagamentos</h2>'+payTools()+'<b id=payInfo>'+payInfo()+'</b>'+grid()+'</section>'+reportPanel()+'<section><h2>Rendimento de '+M[m]+'</h2>'+month+' Informe o ganho do mês em reais. O valor substitui o anterior.<input id=amt type=number step=.01 value="'+(D.gain[m]||0)+'">'+button('Salvar rendimento',"run('gain',{m,amount:Number(amt.value)})")+'</section><section><h2>Amigo oculto</h2><label>Data em '+Y+'<input type=date id=eventDate required min="'+Y+'-01-01" max="'+Y+'-12-31" value="'+D.event.slice(0,10)+'"></label><label>Hora de Brasília<input type=time required step=60 id=eventTime value="'+D.event.slice(11,16)+'"></label>'+button(D.event?'Alterar data':'Definir data','dateSave()','on')+(D.event?button('Remover data','clearEvent()','removePoll'):'')+eventSummary()+'</section>'
 app.innerHTML=html;addTips();if(p===5)refreshReport();if(preview>=0)app.querySelectorAll('section input[type=file],section textarea,#q').forEach(el=>el.disabled=true)}
 demo||token?run():login()
 </script></html>
