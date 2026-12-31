@@ -20,7 +20,8 @@ header b.seal{display:inline-flex;flex-direction:column;align-items:center;justi
 button.removePoll{margin-top:12px;border:1px solid #a14a50;background:#3c1e23;color:#ffc0bd;font-weight:650}button.removePoll:hover{background:#61252b}#hint8{position:fixed;right:14px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:7;max-width:calc(100% - 28px)}#hint8 small{background:#19191aea;border-radius:14px;padding:5px 10px;pointer-events:none}#hint8:not(:has(button)){pointer-events:none}#hint8 .view{background:#211e18;border:1px solid #b89a60;border-radius:12px}
 .pixPanel{border-color:#655233;background:linear-gradient(125deg,#242018,#151515 70%)}.pixPanel h2{margin:0}.pixOwner,.pixField{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 0;flex-wrap:wrap}.pixField{border-top:1px solid #484034}.pixField>div{flex:1;min-width:125px;overflow-wrap:anywhere}.pixField button{min-width:88px}.pixField small,.pixOwner small{display:inline-block;margin-bottom:4px}#pixFeedback{color:#acffd0;font-size:13px}@media(max-width:480px){.pixField{font-size:14px}.pixPanel .row{align-items:flex-start;flex-direction:column}.pixOwner{gap:10px}}
 .sign{max-width:445px!important;margin:9vh auto!important;padding:clamp(20px,5vw,36px);background:linear-gradient(145deg,#26221b,#151515 75%);border:1px solid #6c5835}.sign h2{font:34px Georgia;color:#f1d296;margin-bottom:25px}.wide{width:100%;min-height:50px;font-size:16px;margin:8px 0}.sign small{display:block;margin:15px 0}.sign input{font-size:19px;letter-spacing:2px;padding:15px}#warning{color:#ffc1b5;margin-top:12px}#warning:empty{display:none}#destination{color:#ebd5ac;overflow-wrap:anywhere}.profile{margin:10px 0;overflow-wrap:anywhere}.profile summary{font-size:15px}nav:empty{display:none}
-#member{font-size:14px;text-overflow:ellipsis}.sign{overflow-wrap:anywhere}</style>
+#member{font-size:14px;text-overflow:ellipsis}.sign{overflow-wrap:anywhere}.waPanel{border-color:#705c37}.waFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.waFields select{display:block;width:100%;margin-top:5px}.waPanel small{display:block;line-height:1.5;margin-bottom:10px}#waText{font:13px/1.55 monospace;white-space:pre;overflow:auto;color:#f4f2ea;background:#101113}#waStatus{color:#efcf91;font-size:14px}@media(max-width:390px){.waFields{grid-template-columns:1fr}}
+</style>
 <header><span><b class="seal" aria-label="GGVR"><span>GG</span><span>VR</span></b> The Crias Club</span><div id=year></div></header><nav id=menu></nav><div role=status id=notice hidden></div><main id=app></main><div id=busy hidden>Atualizando…</div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbx_3paYoZnKEAKueW9YCxqozfEr_DWOd2SjpR0EbE6hiwKvbxepfitoTuXOtH8WY8m2/exec',demo=!API,N='Bruno Tonin João Danilo Gustavo Duarte Matheus Pedrin Pedro Wayster'.split(' '),M='Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez'.split(' '),money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pad=n=>String(n).padStart(2,'0'),today=()=>demo?'2027-04-18':new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}),date=s=>s.slice(0,10).split('-').reverse().join('/')+' '+s.slice(11),options=(a,v)=>a.map((x,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+esc(x)+'</option>').join(''),button=(s,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+s+'</button>'
@@ -363,6 +364,69 @@ function home(total,gain){
 }
 let queue={},saving=false,payError='',payTimer
 const pendingPay=()=>saving||Object.keys(queue).length>0
+let reportYear=0,reportQuarter=0,reportMonth=0
+function reportDefaults(){
+ if(reportYear!==Y){
+  const now=today()
+  reportYear=Y
+  reportMonth=Y>+now.slice(0,4)?0:Y<+now.slice(0,4)?11:+now.slice(5,7)-1
+  reportQuarter=Math.floor(reportMonth/3)
+ }
+}
+function reportMessage(){
+ if(actor!==0||preview>=0||p!==5)return ''
+ const pix=D.paymentInfo
+ if(!pix?.key||!pix?.email||!pix?.bank||!pix?.recipient)return ''
+ const ids=[0,1,2].map(x=>x+reportQuarter*3)
+ const counts=M.map((_,j)=>N.filter((_,i)=>paid(i,j)).length)
+ const total=counts.reduce((a,b)=>a+b,0)*40,goal=N.length*12*40
+ const ratio=total/goal,blocks=Math.round(10*ratio)
+ const amount=n=>money(n).replace(/\s/g,' ')
+ const line='──────────────────────'
+ const rows=N.map((n,i)=>n.padEnd(11)+ids.map(j=>paid(i,j)?'✅':late(j)?'❌':'⬜').join('   '))
+ return [
+ '♨️ THE CRIAS CLUB — GGVR','','💰 *CONTROLE DE PAGAMENTOS '+Y+'*','',
+ '📅 '+(reportQuarter+1)+'º Trimestre','🗓️ Competência: '+months[reportMonth]+'/'+Y,'',
+ '```','CRIAS      '+ids.map(j=>M[j].toUpperCase()).join('  '),line,...rows,line,
+ 'TOTAL      '+ids.map(j=>pad(counts[j])).join('   '),'```','',
+ '✅ Pago','⬜ A vencer','❌ Atrasado','','📊 RESUMO FINANCEIRO','',
+ ...ids.map(j=>months[j]+': '+amount(counts[j]*40)),'',
+ '💵 Total arrecadado: '+amount(total),'🎯 Meta anual: '+amount(goal),'',
+ '📈 Progresso anual','🟨'.repeat(blocks)+'⬛'.repeat(10-blocks)+' '+(100*ratio).toFixed(2).replace('.',',')+'%','',
+ '💳 INFORMAÇÕES DO PIX','','Valor: R$ 40,00','Vencimento: Dia 15','Banco: '+pix.bank,'Nome: '+pix.recipient,'',
+ 'Chave aleatória:',pix.key,'','Chave e-mail:',pix.email,'',
+ '🔗 Acompanhe nossa carteira:','https://brunocandido1422.github.io/the-crias-club/'
+ ].join('\n')
+}
+function reportPanel(){
+ reportDefaults()
+ const quarters=['1º · Jan a Mar','2º · Abr a Jun','3º · Jul a Set','4º · Out a Dez']
+ return '<section class="waPanel"><h2>Resumo para WhatsApp</h2><div class="waFields"><label>Trimestre<select onchange="reportQuarter=+this.value;refreshReport()">'+options(quarters,reportQuarter)+'</select></label><label>Competência<select onchange="reportMonth=+this.value;refreshReport()">'+options(months.map(n=>n+'/'+Y),reportMonth)+'</select></label></div><small>A competência identifica o aviso. Os atrasos seguem a data de hoje. Total e progresso incluem todos os pagamentos do ano, sem rendimentos.</small><button id="waCopy" class="on wide" onclick="copyReport()">Copiar para WhatsApp</button><div role=status id="waStatus"></div><details id="waDetails"><summary>Conferir mensagem</summary><textarea readonly id="waText" aria-label="Mensagem para WhatsApp" rows="15" spellcheck="false"></textarea></details></section>'
+}
+function refreshReport(){
+ const box=el('waText')
+ if(!box||p!==5||actor!==0)return
+ const msg=reportMessage()
+ box.value=msg
+ el('waCopy').disabled=pendingPay()||!msg
+ el('waStatus').textContent=payError?'Aguardando confirmação das baixas.':pendingPay()?'Salvando pagamentos…':!msg?'Dados do Pix indisponíveis. Reabra o painel.':''
+}
+async function copyReport(){
+ if(actor!==0||preview>=0||p!==5||pendingPay())return
+ refreshReport()
+ const msg=reportMessage()
+ if(!msg)return
+ const status=el('waStatus')
+ try{
+  await navigator.clipboard.writeText(msg)
+  status.textContent=msg===reportMessage()?'Copiado! Cole a mensagem no grupo.':'O quadro mudou. Copie novamente.'
+ }catch{
+  el('waDetails').open=true
+  const box=el('waText');box.focus();box.select();box.setSelectionRange(0,msg.length)
+  status.textContent='Selecione Copiar no celular ou use Ctrl+C.'
+ }
+}
+
 function grid(){
  return '<div class=scroll><table class=checks><thead><tr><th>Cria</th>'+M.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+N.map((n,i)=>'<tr><th>'+n+'</th>'+M.map((x,j)=>'<td><button aria-label="'+n+' '+x+'" id="b'+i+'-'+j+'" aria-pressed="'+paid(i,j)+'" onclick="flip('+i+','+j+')">'+(paid(i,j)?'✓':'+')+'</button></td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
@@ -378,7 +442,7 @@ function flip(i,j){
  b.setAttribute('aria-pressed',String(v));b.textContent=v?'✓':'+'
  el('payInfo').textContent=payInfo()
  if(demo)return
- queue[k]=v
+ queue[k]=v;refreshReport()
  if(payError)return
  note('Salvando pagamentos…')
  clearTimeout(payTimer);payTimer=setTimeout(sendPayments,480)
@@ -395,7 +459,7 @@ async function sendPayments(){
   D.revision=r.patch.revision
   D.pay={...r.patch.pay,...queue}
  }catch(e){queue={...changes,...queue};payError=e.message}
- saving=false
+ saving=false;refreshReport()
  if(payError){
   note('Sem confirmação. '+payError)
   el('notice').innerHTML+=' '+button('Tentar novamente','sendPayments()')+button('Recarregar dados','recoverPayments()')
@@ -413,7 +477,7 @@ let html='<details class="profile"><summary>'+N[u]+' · Meu perfil</summary>'+(D
 if(p===0)html+=eventSummary()+home(total,gain)+pixBlock()
 if(p===2)html+=agenda()
 if(p===3)html+=polls()
-if(p===5&&actor===0&&preview<0)html+='<section><h2>Registrar pagamentos</h2>Toque em + para dar baixa de R$ 40. Toque em ✓ para desfazer.<b id=payInfo>'+payInfo()+'</b>'+grid()+'</section><section><h2>Rendimento de '+M[m]+'</h2>'+month+' Informe o ganho do mês em reais. O valor substitui o anterior.<input id=amt type=number step=.01 value="'+(D.gain[m]||0)+'">'+button('Salvar rendimento',"run('gain',{m,amount:Number(amt.value)})")+'</section><section><h2>Amigo oculto</h2><label>Data em '+Y+'<input type=date id=eventDate required min="'+Y+'-01-01" max="'+Y+'-12-31" value="'+D.event.slice(0,10)+'"></label><label>Hora de Brasília<input type=time required step=60 id=eventTime value="'+D.event.slice(11,16)+'"></label>'+button(D.event?'Alterar data':'Definir data','dateSave()','on')+(D.event?button('Remover data','clearEvent()','removePoll'):'')+eventSummary()+'</section>'
-app.innerHTML=html;addTips();if(preview>=0)app.querySelectorAll('section input[type=file],section textarea,#q').forEach(el=>el.disabled=true)}
+if(p===5&&actor===0&&preview<0)html+='<section><h2>Registrar pagamentos</h2>Toque em + para dar baixa de R$ 40. Toque em ✓ para desfazer.<b id=payInfo>'+payInfo()+'</b>'+grid()+'</section>'+reportPanel()+'<section><h2>Rendimento de '+M[m]+'</h2>'+month+' Informe o ganho do mês em reais. O valor substitui o anterior.<input id=amt type=number step=.01 value="'+(D.gain[m]||0)+'">'+button('Salvar rendimento',"run('gain',{m,amount:Number(amt.value)})")+'</section><section><h2>Amigo oculto</h2><label>Data em '+Y+'<input type=date id=eventDate required min="'+Y+'-01-01" max="'+Y+'-12-31" value="'+D.event.slice(0,10)+'"></label><label>Hora de Brasília<input type=time required step=60 id=eventTime value="'+D.event.slice(11,16)+'"></label>'+button(D.event?'Alterar data':'Definir data','dateSave()','on')+(D.event?button('Remover data','clearEvent()','removePoll'):'')+eventSummary()+'</section>'
+app.innerHTML=html;addTips();if(p===5)refreshReport();if(preview>=0)app.querySelectorAll('section input[type=file],section textarea,#q').forEach(el=>el.disabled=true)}
 demo||token?run():login()
 </script></html>
