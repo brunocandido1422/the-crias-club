@@ -478,11 +478,20 @@ function ledger(j){
   return {name,i,ok,time,delay,over:!ok&&late(j)}
  }).sort((a,b)=>Number(b.ok)-Number(a.ok)||(a.time||'z').localeCompare(b.time||'z')||a.i-b.i)
 }
+function updatePrivateReport(){
+ const panel=el('monthly9')
+ if(!panel||actor!==0||preview>=0||p!==5)return
+ const opened=panel.querySelector('details')?.open
+ panel.outerHTML=monthlyPanel()
+ if(opened)el('monthly9').querySelector('details').open=true
+}
 function monthlyPanel(){
+ if(actor!==0||preview>=0||p!==5)return ""
  if(statementYear!==Y){statementYear=Y;statementMonth=Y>+today().slice(0,4)?0:Y<+today().slice(0,4)?11:+today().slice(5,7)-1}
  return `<section id=monthly9><h2>Relatório mensal</h2><label>Competência<select id=month9 onchange="statementMonth=+this.value;document.getElementById('sheet9').innerHTML=sheet9Html()">${options(months,statementMonth)}</select></label><div id=sheet9>${sheet9Html()}</div>${pendingPay()?'<small>Aguarde a confirmação para imprimir.</small>':'<button class="wide on" onclick="window.print()">Imprimir ou salvar em PDF</button>'}${annualRank()}</section>`
 }
 function sheet9Html(){
+ if(actor!==0||preview>=0||p!==5)return ""
  const rows=ledger(statementMonth),count=rows.filter(x=>x.ok).length
  const body=rows.map(x=>{
  const pos=x.time?rows.findIndex(r=>r.time===x.time)+1+'º':'—'
@@ -492,6 +501,7 @@ function sheet9Html(){
  return `<h3>GGVR · ${months[statementMonth]} de ${Y}</h3><p>${count} de 10 pagos · ${money(count*40)} de ${money(400)}</p><div class="entry9 head9"><span>#</span><span>Cria</span><span>Pix · Brasília</span><span>Situação</span></div>${body}<p><small>R$ 40 por mês. Ordem do Pix, incluindo antecipações. Horários iguais empatam. Pagamentos sem horário entram no total e ficam fora do ranking. O atraso começa no dia 16.</small></p>`
 }
 function annualRank(){
+ if(actor!==0||preview>=0||p!==5)return ""
  const past=M.map((_,j)=>j).filter(late)
  if(!past.length)return '<details class=rank9><summary>Ranking de pontualidade · '+Y+'</summary><p>O ranking começa no dia 16, depois do primeiro vencimento.</p></details>'
  const stats=N.map(name=>({name,on:0,late:0,open:0,unknown:0}))
@@ -518,7 +528,7 @@ function applyPay(i,j,v,t){
  b.setAttribute('aria-pressed',String(v));b.textContent=v?'✓':'+'
  el('payInfo').textContent=payInfo()
  if(demo)return
- queue[k]=v;refreshReport()
+ queue[k]=v;refreshReport();updatePrivateReport()
  if(payError)return
  note('Salvando pagamentos…')
  clearTimeout(payTimer);payTimer=setTimeout(sendPayments,480)
@@ -538,7 +548,7 @@ async function sendPayments(){
   for(const k in queue){if(queue[k])merged[k]=D.paidAt[k];else delete merged[k]}
   D.paidAt=merged
  }catch(e){queue={...changes,...queue};payError=e.message}
- saving=false;refreshReport();if(p===0)render()
+ saving=false;refreshReport();updatePrivateReport();if(p===0)render()
  if(payError){
   note('Sem confirmação. '+payError)
   el('notice').innerHTML+=' '+button('Tentar novamente','sendPayments()')+button('Recarregar dados','recoverPayments()')
@@ -553,10 +563,10 @@ let count=Object.values(D.pay).filter(Boolean).length,total=count*40,gain=Object
 year.innerHTML=actor!==0?'':'<select aria-label="Ano da carteira" onchange="if(pendingVotes()||!canLeave()){this.value=Y;note(`Aguarde a confirmação dos votos antes de mudar o ano.`);return}Y=+this.value;day=Y+\'-12-18\';run()">'+Array.from({length:Math.max(4,Y-2025)},(_,i)=>'<option '+(Y===2027+i?'selected':'')+'>'+(2027+i)+'</option>').join('')+'</select>'
 menu.innerHTML=[0,2,3,...(actor===0&&preview<0?[5]:[])].map(i=>button('<i>'+['⌂','','◷','☷','','⚙'][i]+'</i>'+['Início','','Agenda','Enquetes','','Gestão'][i],'if(canLeave()||(pendingPay()&&[0,5].includes('+i+'))){p='+i+';render();scrollTo(0,0)}',p===i?'on':'')).join('')
 let html='<details class="profile"><summary>'+N[u]+' · Meu perfil</summary>'+(D.photos?.[u]?'<img alt="Minha foto" src="'+D.photos[u]+'">':'')+esc(D.myEmail||'')+'<p>'+(expiry?'Acesso válido até '+new Date(expiry).toLocaleString('pt-BR'):'')+'</p>'+(preview<0?'<button onclick="document.getElementById(&quot;replaceAvatar&quot;).click()">Alterar foto</button><input hidden id=replaceAvatar type=file accept="image/*" onchange="photo(this.files[0]);this.value=String()">':'')+button('Esquecer este aparelho','forgetDevice(false)')+button('Desconectar todos','forgetDevice(true)')+'</details>'
-if(p===0)html+=eventSummary()+home(total,gain)+monthlyPanel()+pixBlock()
+if(p===0)html+=eventSummary()+home(total,gain)+pixBlock()
 if(p===2)html+=agenda()
 if(p===3)html+=polls()
-if(p===5&&actor===0&&preview<0)html+='<section><h2>Registrar pagamentos</h2>'+payTools()+'<b id=payInfo>'+payInfo()+'</b>'+grid()+'</section>'+reportPanel()+'<section><h2>Rendimento de '+M[m]+'</h2>'+month+' Informe o ganho do mês em reais. O valor substitui o anterior.<input id=amt type=number step=.01 value="'+(D.gain[m]||0)+'">'+button('Salvar rendimento',"run('gain',{m,amount:Number(amt.value)})")+'</section><section><h2>Amigo oculto</h2><label>Data em '+Y+'<input type=date id=eventDate required min="'+Y+'-01-01" max="'+Y+'-12-31" value="'+D.event.slice(0,10)+'"></label><label>Hora de Brasília<input type=time required step=60 id=eventTime value="'+D.event.slice(11,16)+'"></label>'+button(D.event?'Alterar data':'Definir data','dateSave()','on')+(D.event?button('Remover data','clearEvent()','removePoll'):'')+eventSummary()+'</section>'
+if(p===5&&actor===0&&preview<0)html+='<section><h2>Registrar pagamentos</h2>'+payTools()+'<b id=payInfo>'+payInfo()+'</b>'+grid()+'</section>'+monthlyPanel()+reportPanel()+'<section><h2>Rendimento de '+M[m]+'</h2>'+month+' Informe o ganho do mês em reais. O valor substitui o anterior.<input id=amt type=number step=.01 value="'+(D.gain[m]||0)+'">'+button('Salvar rendimento',"run('gain',{m,amount:Number(amt.value)})")+'</section><section><h2>Amigo oculto</h2><label>Data em '+Y+'<input type=date id=eventDate required min="'+Y+'-01-01" max="'+Y+'-12-31" value="'+D.event.slice(0,10)+'"></label><label>Hora de Brasília<input type=time required step=60 id=eventTime value="'+D.event.slice(11,16)+'"></label>'+button(D.event?'Alterar data':'Definir data','dateSave()','on')+(D.event?button('Remover data','clearEvent()','removePoll'):'')+eventSummary()+'</section>'
 app.innerHTML=html;addTips();if(p===5)refreshReport();if(preview>=0)app.querySelectorAll('section input[type=file],section textarea,#q').forEach(el=>el.disabled=true)}
 demo||token?run():login()
 </script></html>
